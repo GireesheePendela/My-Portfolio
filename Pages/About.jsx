@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, Heart, Target, Zap, BookOpen, Users, Award, Code2, Code, Briefcase, Globe } from 'lucide-react';
+import { GraduationCap, Heart, Target, Zap, BookOpen, Users, Award, Code2, Code, Briefcase, Globe, TrendingUp } from 'lucide-react';
 
 export default function About() {
   const values = [
@@ -36,10 +36,18 @@ export default function About() {
       color: 'bg-green-100 text-green-800'
     },
     {
+      year: 'Sep 2025 - May 2026',
+      title: 'Teaching Assistant, Rutgers University',
+      subtitle: 'Data Wrangling (Fall 2025) · Statistics (Spring 2026)',
+      description: 'Guided students through data preprocessing and transformation in Python, then supported introductory statistics with concept help, exam prep, and grading feedback.',
+      icon: Users,
+      color: 'bg-purple-100 text-purple-800'
+    },
+    {
       year: '2024 - 2026',
       title: 'Rutgers University',
       subtitle: 'Master of Science in Data Science',
-      description: 'Built expertise in NLP, statistical learning, and database systems, and served as a Teaching Assistant for Statistics and Data Wrangling.',
+      description: 'Built expertise in NLP, statistical learning, and database systems, graduating with a 3.57 GPA.',
       icon: GraduationCap,
       color: 'bg-blue-100 text-blue-800'
     },
@@ -53,10 +61,18 @@ export default function About() {
     },
     {
       year: '2023',
-      title: 'Industry Experience',
-      subtitle: 'Project Intern at Matchday AI & FluentGrid',
-      description: 'Delivered production applications serving 1,000+ users, optimized dashboards by 40%, and reduced processing time by 15%.',
-      icon: Briefcase,
+      title: 'Matchday AI Technologies',
+      subtitle: 'Summer Intern, India',
+      description: 'Built ReactJS modules for a real-time sports analytics dashboard, cutting page load time by about 20% and lifting user engagement by about 40%.',
+      icon: TrendingUp,
+      color: 'bg-amber-100 text-amber-800'
+    },
+    {
+      year: '2023',
+      title: 'FluentGrid Limited',
+      subtitle: 'Data Science Intern, India',
+      description: 'Built enterprise utility management workflows for 1,000+ users and integrated AMI data flows, reducing processing time by about 15%.',
+      icon: Zap,
       color: 'bg-amber-100 text-amber-800'
     },
     {
@@ -147,8 +163,8 @@ export default function About() {
                 <p>
                   My bachelor's in Computer Science at IIITM is where I discovered my passion for bridging data 
                   insights and user experiences. My internships at Matchday AI and FluentGrid taught me how to 
-                  build scalable applications that serve real users—at FluentGrid, my work reached 1,000+ users 
-                  and boosted engagement by 40%.
+                  build scalable applications that serve real users: at Matchday AI, my dashboard work lifted
+                  engagement by about 40%, and at FluentGrid, my work reached 1,000+ users.
                 </p>
                 <p>
                   At Rutgers, I specialized in Natural Language Processing and Statistical Learning. I 
