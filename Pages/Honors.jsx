@@ -5,6 +5,18 @@ import { Users, Code, Cloud, BookOpen, ExternalLink } from 'lucide-react';
 export default function Honors() {
   const certifications = [
     {
+      title: 'AI Fluency: Framework & Foundations',
+      organization: 'Anthropic',
+      year: '2026',
+      icon: BookOpen,
+      color: 'from-orange-600 to-amber-700',
+      description: 'Certification in working with AI systems effectively, efficiently, ethically, and safely, built on the 4D framework of Delegation, Description, Discernment, and Diligence',
+      skills: ['AI Collaboration', 'Prompting', 'Evaluating AI Output', 'Responsible AI'],
+      badge: '🤖',
+      credentialLabel: 'View Certificate',
+      credentialUrl: 'https://verify.skilljar.com/c/nwq3acxmzbcw'
+    },
+    {
       title: 'Microsoft Azure AI Essentials: Workloads and Machine Learning on Azure',
       organization: 'Microsoft',
       year: '2026',
@@ -136,7 +148,7 @@ export default function Honors() {
               Certifications <span className="bg-gradient-to-r from-blue-800 to-purple-600 bg-clip-text text-transparent">& Training</span>
             </h1>
             <p className="text-xl text-slate-600 leading-relaxed">
-              Building expertise across data science, cloud computing, and full-stack development through professional certifications
+              Building expertise across AI, data science, and cloud computing through professional certifications
             </p>
           </motion.div>
         </div>

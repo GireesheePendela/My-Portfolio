@@ -306,7 +306,7 @@ export default function Skills() {
               Validated expertise through industry certifications and community recognition
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              {['Microsoft Azure AI Essentials', 'Cisco Introduction to Data Science', 'AI Planet Python', 'Google Cloud Facilitator'].map(cert => (
+              {['Anthropic AI Fluency', 'Microsoft Azure AI Essentials', 'Cisco Introduction to Data Science', 'AI Planet Python', 'Google Cloud Facilitator'].map(cert => (
                 <div key={cert} className="bg-white/10 backdrop-blur px-6 py-3 rounded-xl font-semibold">
                   {cert}
                 </div>
