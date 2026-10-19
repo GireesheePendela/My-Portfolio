@@ -112,8 +112,8 @@ export default function Experience() {
   const timeline = [
     { year: 'Oct 2026 - Present', event: 'Data Analyst Intern at Aspire High Youth', type: 'work' },
     { year: '2024 - 2026', event: 'MS Data Science at Rutgers University', type: 'education' },
-    { year: 'Jan - May 2026', event: 'Teaching Assistant, Statistics', type: 'work' },
-    { year: 'Sep - Dec 2025', event: 'Teaching Assistant, Data Wrangling', type: 'work' },
+    { year: 'Jan 2026 - May 2026', event: 'Teaching Assistant, Statistics', type: 'work' },
+    { year: 'Sep 2025 - Dec 2025', event: 'Teaching Assistant, Data Wrangling', type: 'work' },
     { year: 'Jun 2023 - Jul 2024', event: 'Junior Data Analyst at Matchday AI Technologies', type: 'work' },
     { year: '2024', event: 'Graduated with BTech in Computer Science', type: 'education' },
     { year: 'Aug 2022 - Jun 2023', event: 'Utility Analyst at FluentGrid Limited', type: 'work' },
