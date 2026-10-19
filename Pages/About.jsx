@@ -47,7 +47,7 @@ export default function About() {
       year: '2024 - 2026',
       title: 'Rutgers University',
       subtitle: 'Master of Science in Data Science',
-      description: 'Built expertise in NLP, statistical learning, and database systems, graduating with a 3.57 GPA.',
+      description: 'Built expertise in NLP, statistical learning, and database systems, graduating with a 3.65 GPA.',
       icon: GraduationCap,
       color: 'bg-blue-100 text-blue-800'
     },
@@ -285,7 +285,7 @@ export default function About() {
               <div className="bg-white/10 backdrop-blur rounded-2xl p-6">
                 <div className="text-3xl font-bold mb-2">🎓</div>
                 <div className="font-semibold mb-2">Academic Excellence</div>
-                <p className="text-blue-100 text-sm">Graduated with a 3.57 GPA, focused on NLP and Statistical Learning</p>
+                <p className="text-blue-100 text-sm">Graduated with a 3.65 GPA, focused on NLP and Statistical Learning</p>
               </div>
             </div>
           </motion.div>

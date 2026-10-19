@@ -9,7 +9,7 @@ export default function Education() {
       school: 'Rutgers University',
       location: 'New Brunswick, NJ, USA',
       period: '2024 - 2026',
-      gpa: '3.57 / 4.0',
+      gpa: '3.65 / 4.0',
       current: false,
       icon: GraduationCap,
       color: 'from-blue-600 to-purple-600',
