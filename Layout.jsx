@@ -49,7 +49,7 @@ export default function Layout({ children }) {
     { name: 'Projects', path: 'Projects' },
     { name: 'Experience', path: 'Experience' },
     { name: 'Education', path: 'Education' },
-    { name: 'Honors', path: 'Honors' },
+    { name: 'Certifications', path: 'Certifications' },
     { name: 'Contact', path: 'Contact' }
   ];
 

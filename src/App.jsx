@@ -34,7 +34,8 @@ function App() {
           <Route path={createPageUrl('Projects')} element={<Projects />} />
           <Route path={createPageUrl('Experience')} element={<Experience />} />
           <Route path={createPageUrl('Education')} element={<Education />} />
-          <Route path={createPageUrl('Honors')} element={<Honors />} />
+          <Route path={createPageUrl('Certifications')} element={<Honors />} />
+          <Route path="/honors" element={<Navigate to={createPageUrl('Certifications')} replace />} />
           <Route path={createPageUrl('Contact')} element={<Contact />} />
         </Routes>
       </Layout>

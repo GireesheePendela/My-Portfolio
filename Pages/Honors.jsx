@@ -92,26 +92,6 @@ export default function Honors() {
 
   const activities = [
     {
-      title: 'Teaching Assistant, Statistics',
-      organization: 'Rutgers University',
-      year: '2026',
-      icon: BookOpen,
-      color: 'from-emerald-600 to-teal-700',
-      description: 'Supported students with statistics concepts, problem solving, and applied quantitative analysis.',
-      impact: 'Helping students build confidence with statistical reasoning',
-      type: 'Academic Role'
-    },
-    {
-      title: 'Teaching Assistant, Data Wrangling',
-      organization: 'Rutgers University',
-      year: '2025',
-      icon: BookOpen,
-      color: 'from-purple-600 to-purple-800',
-      description: 'Supported undergraduate students with data wrangling assignments and provided detailed feedback.',
-      impact: 'Helping students build practical data skills',
-      type: 'Academic Role'
-    },
-    {
       title: 'WomenTech Network',
       organization: 'Session Facilitator',
       year: '2022',
