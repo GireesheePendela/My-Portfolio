@@ -26,7 +26,7 @@ export default function Honors() {
       skills: ['Machine Learning', 'Artificial Intelligence', 'Azure AI Foundry', 'Cloud Computing'],
       badge: '☁️',
       credentialLabel: 'View Certificate',
-      credentialUrl: 'https://www.linkedin.com/learning/certificates/824b63dc751ffd50068c1aedc404ce553c864c5f05176d705f81'
+      credentialUrl: 'https://www.linkedin.com/learning/certificates/824b63dc751ffd50068c1aedc404ce553c864c5f051764705f8150481ea64c54'
     },
     {
       title: 'Introduction to Data Science',
