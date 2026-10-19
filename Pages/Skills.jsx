@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Code2, Database, Brain, Wrench, TrendingUp, CheckCircle2 } from 'lucide-react';
+import { Code2, Database, Brain, Wrench, TrendingUp, CheckCircle2, Rocket } from 'lucide-react';
 
 export default function Skills() {
   const [activeCategory, setActiveCategory] = useState('all');
@@ -47,7 +47,10 @@ export default function Skills() {
         { name: 'TF-IDF & Feature Engineering', level: 90, category: 'ml' },
         { name: 'NLTK', level: 85, category: 'ml' },
         { name: 'Model Evaluation', level: 90, category: 'ml' },
-        { name: 'Statistical Learning', level: 85, category: 'ml' }
+        { name: 'Statistical Learning', level: 85, category: 'ml' },
+        { name: 'XGBoost', level: 80, category: 'ml' },
+        { name: 'Random Forest & Regression Models', level: 85, category: 'ml' },
+        { name: 'Classification (Logistic Regression, Naive Bayes)', level: 90, category: 'ml' }
       ]
     },
     {
@@ -61,7 +64,12 @@ export default function Skills() {
         { name: 'Matplotlib', level: 85, category: 'data' },
         { name: 'Seaborn', level: 85, category: 'data' },
         { name: 'Data Preprocessing', level: 90, category: 'data' },
-        { name: 'Data Visualization', level: 90, category: 'data' }
+        { name: 'Data Visualization', level: 90, category: 'data' },
+        { name: 'Plotly', level: 80, category: 'data' },
+        { name: 'Power BI', level: 80, category: 'data' },
+        { name: 'Data Validation & Quality Checks', level: 85, category: 'data' },
+        { name: 'Statistical Reporting', level: 85, category: 'data' },
+        { name: 'Inventory Analytics (ABC, EOQ, Safety Stock)', level: 80, category: 'data' }
       ]
     },
     {
@@ -72,6 +80,11 @@ export default function Skills() {
       skills: [
         { name: 'Flask', level: 90, category: 'frameworks' },
         { name: 'React', level: 85, category: 'frameworks' },
+        { name: 'Angular', level: 75, category: 'frameworks' },
+        { name: 'Jinja2', level: 85, category: 'frameworks' },
+        { name: 'Tailwind CSS', level: 85, category: 'frameworks' },
+        { name: 'Vite', level: 80, category: 'frameworks' },
+        { name: 'Framer Motion', level: 75, category: 'frameworks' },
         { name: 'Bootstrap 5', level: 90, category: 'frameworks' },
         { name: 'Git & GitHub', level: 95, category: 'frameworks' },
         { name: 'Jupyter Notebook', level: 95, category: 'frameworks' },
@@ -86,8 +99,25 @@ export default function Skills() {
       color: 'from-pink-600 to-pink-800',
       skills: [
         { name: 'SQLite', level: 90, category: 'databases' },
+        { name: 'PostgreSQL', level: 80, category: 'databases' },
+        { name: 'DuckDB', level: 80, category: 'databases' },
+        { name: 'SQLAlchemy', level: 80, category: 'databases' },
         { name: 'Database Design', level: 85, category: 'databases' },
         { name: 'SQL Queries & Optimization', level: 90, category: 'databases' }
+      ]
+    },
+    {
+      id: 'deployment',
+      name: 'Deployment & AI Platforms',
+      icon: Rocket,
+      color: 'from-cyan-600 to-blue-600',
+      skills: [
+        { name: 'FastAPI', level: 80, category: 'deployment' },
+        { name: 'Gradio', level: 80, category: 'deployment' },
+        { name: 'Hugging Face Spaces', level: 80, category: 'deployment' },
+        { name: 'Joblib (Model Persistence)', level: 80, category: 'deployment' },
+        { name: 'REST APIs', level: 80, category: 'deployment' },
+        { name: 'Azure AI Foundry', level: 75, category: 'deployment' }
       ]
     }
   ];
@@ -103,7 +133,11 @@ export default function Skills() {
     'Database Design',
     'Web Applications',
     'Data Analysis',
-    'Statistical Learning'
+    'Statistical Learning',
+    'Data Pipelines (SQL & Python)',
+    'Model Deployment & APIs',
+    'Business Intelligence & Reporting',
+    'Supply-Chain & Inventory Analytics'
   ];
 
   const allSkills = skillCategories.flatMap(cat => cat.skills);
@@ -126,19 +160,19 @@ export default function Skills() {
               Technical <span className="bg-gradient-to-r from-blue-800 to-purple-600 bg-clip-text text-transparent">Expertise</span>
             </h1>
             <p className="text-xl text-slate-600 leading-relaxed">
-              A diverse toolkit spanning machine learning, NLP, and data engineering
+              A toolkit spanning data engineering, machine learning, and applied AI
             </p>
           </motion.div>
         </div>
       </section>
 
       {/* Filter Tabs */}
-      <section className="py-12 bg-white border-b border-slate-200 sticky top-20 z-40 backdrop-blur-md bg-white/95">
+      <section className="py-3 sm:py-8 bg-white border-b border-slate-200 sticky top-20 z-40 backdrop-blur-md bg-white/95">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap gap-3 justify-center">
+          <div className="flex gap-2 sm:gap-3 overflow-x-auto sm:overflow-visible sm:flex-wrap sm:justify-center -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 sm:pb-0">
             <button
               onClick={() => handleCategoryClick('all')}
-              className={`px-6 py-3 rounded-xl font-semibold transition-all ${
+              className={`flex-shrink-0 whitespace-nowrap px-4 py-2 sm:px-6 sm:py-3 text-sm sm:text-base rounded-xl font-semibold transition-all ${
                 activeCategory === 'all'
                   ? 'bg-blue-800 text-white shadow-lg'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -150,7 +184,7 @@ export default function Skills() {
               <button
                 key={category.id}
                 onClick={() => handleCategoryClick(category.id)}
-                className={`px-6 py-3 rounded-xl font-semibold transition-all flex items-center gap-2 ${
+                className={`flex-shrink-0 whitespace-nowrap px-4 py-2 sm:px-6 sm:py-3 text-sm sm:text-base rounded-xl font-semibold transition-all flex items-center gap-2 ${
                   activeCategory === category.id
                     ? 'bg-blue-800 text-white shadow-lg'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -272,7 +306,7 @@ export default function Skills() {
               Validated expertise through industry certifications and community recognition
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              {['AI Planet Python', 'Google Cloud Facilitator', 'WomenTech Network', 'GirlScript Summer of Code'].map(cert => (
+              {['Microsoft Azure AI Essentials', 'Cisco Introduction to Data Science', 'AI Planet Python', 'Google Cloud Facilitator'].map(cert => (
                 <div key={cert} className="bg-white/10 backdrop-blur px-6 py-3 rounded-xl font-semibold">
                   {cert}
                 </div>
