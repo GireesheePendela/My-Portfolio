@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, Github, Linkedin, Download, CheckCircle2, Loader2, ExternalLink } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Github, Linkedin, Download, CheckCircle2, ExternalLink } from 'lucide-react';
 import { Button } from '../Components/ui/button';
 import { Input } from '../Components/ui/input';
 import { Textarea } from '../Components/ui/textarea';
@@ -13,7 +13,6 @@ export default function Contact() {
     subject: '',
     message: ''
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [showCopied, setShowCopied] = useState(false);
 
@@ -36,21 +35,18 @@ export default function Contact() {
     window.location.href = RESUME_CONFIG.downloadUrl;
   };
 
-  const handleSubmit = async (e) => {
+    const CONTACT_EMAIL = 'gp590@scarletmail.rutgers.edu';
+
+  // There is no backend, so hand the message to the visitor's email app, already addressed and filled in
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    setIsSubmitting(false);
+    const body = `${formData.message}
+
+${formData.name}
+${formData.email}`;
+    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
     setIsSubmitted(true);
-    
-    // Reset form
-    setTimeout(() => {
-      setFormData({ name: '', email: '', subject: '', message: '' });
-      setIsSubmitted(false);
-    }, 3000);
   };
 
   const handleChange = (e) => {
@@ -196,8 +192,23 @@ export default function Contact() {
                     <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                       <CheckCircle2 className="w-10 h-10 text-green-600" />
                     </div>
-                    <h3 className="text-2xl font-bold text-slate-900 mb-2">Message Sent!</h3>
-                    <p className="text-slate-600">I'll get back to you as soon as possible.</p>
+                    <h3 className="text-2xl font-bold text-slate-900 mb-2">Your email app should be open</h3>
+                    <p className="text-slate-600 mb-2">
+                      Your message is ready to send. Just hit send in your email app.
+                    </p>
+                    <p className="text-slate-600 mb-6">
+                      Nothing opened? Email me directly at{' '}
+                      <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-blue-700 hover:underline">
+                        {CONTACT_EMAIL}
+                      </a>
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setIsSubmitted(false)}
+                      className="text-sm font-semibold text-slate-600 hover:text-slate-900 underline"
+                    >
+                      Back to the form
+                    </button>
                   </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
@@ -261,23 +272,16 @@ export default function Contact() {
                       />
                     </div>
 
-                    <Button
+                                        <Button
                       type="submit"
-                      disabled={isSubmitting}
                       className="w-full bg-blue-800 hover:bg-blue-900 text-white py-6 text-lg font-semibold flex items-center justify-center gap-2"
                     >
-                      {isSubmitting ? (
-                        <>
-                          <Loader2 className="w-5 h-5 animate-spin" />
-                          Sending...
-                        </>
-                      ) : (
-                        <>
-                          <Send className="w-5 h-5" />
-                          Send Message
-                        </>
-                      )}
+                      <Send className="w-5 h-5" />
+                      Send via Email
                     </Button>
+                    <p className="text-sm text-slate-500 text-center">
+                      Opens your email app with this message filled in.
+                    </p>
                   </form>
                 )}
               </div>

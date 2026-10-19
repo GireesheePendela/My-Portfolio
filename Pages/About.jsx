@@ -157,8 +157,7 @@ export default function About() {
                 <p>
                   My journey into data science started with a realization: while building web applications in India, 
                   I saw how much insight was locked in user data. I became obsessed with one question—<em>How can we 
-                  make machines understand human language and make better decisions?</em> This drove me to pursue 
-                  advanced studies in Machine Learning at Rutgers University.
+                  make machines understand human language and make better decisions?</em> This drove me to pursue a Master's in Data Science at Rutgers University.
                 </p>
                 <p>
                   My bachelor's in Computer Science at IIITM is where I discovered my passion for bridging data 
@@ -168,9 +167,9 @@ export default function About() {
                 </p>
                 <p>
                   At Rutgers, I specialized in Natural Language Processing and Statistical Learning. I 
-                  served as a Teaching Assistant for Statistics and Data Wrangling courses and built projects including a fake news detection system 
-                  achieving 98.45% accuracy through careful feature engineering, and a hospital management platform 
-                  handling 32+ routes with automated validation.
+                  served as a Teaching Assistant for Statistics and Data Wrangling courses and built projects including an
+                  inventory analytics pipeline that modeled about $145K a year in savings, and a causal analysis of a
+                  growth mindset intervention across 10,391 students.
                 </p>
                 <p className="font-medium text-slate-800">
                   I believe the best solutions emerge from diverse perspectives and continuous collaboration, something
@@ -229,7 +228,7 @@ export default function About() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl font-bold text-slate-900 mb-4">My Journey</h2>
-            <p className="text-lg text-slate-600">Building intelligent systems, one project at a time</p>
+            <p className="text-lg text-slate-600">From smart meter data to applied AI</p>
           </motion.div>
 
           <div className="space-y-8">
@@ -273,9 +272,9 @@ export default function About() {
             <h2 className="text-4xl font-bold mb-6">Currently Focused On</h2>
             <div className="grid md:grid-cols-3 gap-8 mt-12">
               <div className="bg-white/10 backdrop-blur rounded-2xl p-6">
-                <div className="text-3xl font-bold mb-2">🔬</div>
-                <div className="font-semibold mb-2">Research Projects</div>
-                <p className="text-blue-100 text-sm">Building ML systems that combine accuracy with real-world applicability</p>
+                                <div className="text-3xl font-bold mb-2">📊</div>
+                <div className="font-semibold mb-2">Data Analytics</div>
+                <p className="text-blue-100 text-sm">Turning program data into reports and funder-ready insights at Aspire High Youth</p>
               </div>
               <div className="bg-white/10 backdrop-blur rounded-2xl p-6">
                 <div className="text-3xl font-bold mb-2">💼</div>
@@ -283,9 +282,9 @@ export default function About() {
                 <p className="text-blue-100 text-sm">Open to AI Engineering & Data Engineering opportunities</p>
               </div>
               <div className="bg-white/10 backdrop-blur rounded-2xl p-6">
-                <div className="text-3xl font-bold mb-2">🎓</div>
-                <div className="font-semibold mb-2">Academic Excellence</div>
-                <p className="text-blue-100 text-sm">Graduated with a 3.65 GPA, focused on NLP and Statistical Learning</p>
+                                <div className="text-3xl font-bold mb-2">🛠️</div>
+                <div className="font-semibold mb-2">Building</div>
+                <p className="text-blue-100 text-sm">Data pipelines and applied AI projects on real-world data</p>
               </div>
             </div>
           </motion.div>
