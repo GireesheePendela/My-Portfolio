@@ -2,21 +2,113 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@layer base {
+  :root {
+    --bg-surface: 255 255 255;
+    --bg-subtle: 248 250 252;
+    --bg-muted: 241 245 249;
+    --bg-muted-2: 226 232 240;
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+    --text-strong: 15 23 42;
+    --text-strong-2: 30 41 59;
+    --text-strong-3: 51 65 85;
+    --text-body: 71 85 105;
+    --text-faint: 100 116 139;
+
+    --line-soft: 241 245 249;
+    --line: 226 232 240;
+    --line-strong: 203 213 225;
+
+    --tint-50: 238 242 255;
+    --tint-100: 224 231 255;
+    --tint-200: 199 210 254;
+    --tint-border: 165 180 252;
+    --accent-text: 55 48 163;
+    --accent-text-strong: 49 46 129;
+
+    --success-bg: 220 252 231;
+    --success-text: 22 101 52;
+    --warning-bg: 254 243 199;
+    --warning-text: 146 64 14;
+
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg-surface: 15 23 42;
+    --bg-subtle: 10 15 30;
+    --bg-muted: 30 41 59;
+    --bg-muted-2: 51 65 85;
+
+    --text-strong: 241 245 249;
+    --text-strong-2: 226 232 240;
+    --text-strong-3: 203 213 225;
+    --text-body: 168 182 200;
+    --text-faint: 120 135 158;
+
+    --line-soft: 30 41 59;
+    --line: 39 51 72;
+    --line-strong: 61 75 99;
+
+    --tint-50: 24 27 58;
+    --tint-100: 33 36 82;
+    --tint-200: 49 46 110;
+    --tint-border: 79 70 229;
+    --accent-text: 165 180 252;
+    --accent-text-strong: 199 210 254;
+
+    --success-bg: 20 50 35;
+    --success-text: 134 239 172;
+    --warning-bg: 60 42 12;
+    --warning-text: 252 211 77;
+
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-slate-600 antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    transition: background-color 0.2s ease;
+  }
+
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    background: rgb(var(--tint-200));
+  }
+
+  /* Gradient headline text stays readable on dark backgrounds */
+  .dark .bg-clip-text {
+    --tw-gradient-from: #c7d2fe;
+    --tw-gradient-to: #818cf8;
+  }
+
+  /* Blur blobs use multiply blending, which turns them into dark smudges in dark mode */
+  .dark .mix-blend-multiply {
+    mix-blend-mode: normal;
+    opacity: 0.12;
+  }
+
+  /* Soft shadows vanish on dark surfaces; a hairline ring keeps cards separated */
+  .dark .shadow-lg,
+  .dark .shadow-xl,
+  .dark .shadow-2xl {
+    box-shadow: 0 0 0 1px rgb(var(--line)), 0 10px 30px -10px rgb(0 0 0 / 0.6);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }

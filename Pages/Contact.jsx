@@ -82,14 +82,14 @@ export default function Contact() {
       icon: Github,
       label: 'GitHub',
       url: 'https://github.com/GireesheePendela',
-      color: 'hover:bg-slate-900',
+      color: 'hover:border-slate-400',
       username: '@GireesheePendela'
     },
     {
       icon: Linkedin,
       label: 'LinkedIn',
       url: 'https://linkedin.com/in/gireeshee-pendela',
-      color: 'hover:bg-blue-700',
+      color: 'hover:border-blue-300',
       username: 'Gireeshee Pendela'
     }
   ];
@@ -109,7 +109,7 @@ export default function Contact() {
               Let's <span className="bg-gradient-to-r from-blue-800 to-purple-600 bg-clip-text text-transparent">Connect</span>
             </h1>
             <p className="text-xl text-slate-600 leading-relaxed">
-              Open to opportunities in Data Science, Machine Learning, and Software Engineering. 
+              Open to opportunities in AI Engineering and Data Engineering. 
               Let's connect to discuss how I can contribute to your team.
             </p>
           </motion.div>
@@ -119,7 +119,7 @@ export default function Contact() {
       {/* Contact Information Cards */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-3 gap-8 mb-20">
+          <div className="grid md:grid-cols-2 gap-8 mb-20 max-w-4xl mx-auto">
             {contactInfo.map((info, index) => (
               <motion.div
                 key={info.label}
@@ -302,7 +302,7 @@ export default function Contact() {
                       rel="noopener noreferrer"
                       className={`flex items-center gap-4 p-4 bg-white border-2 border-slate-200 rounded-2xl ${social.color} transition-all group`}
                     >
-                      <div className="w-12 h-12 bg-slate-900 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <div className="w-12 h-12 bg-slate-900 dark:bg-blue-600 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
                         <social.icon className="w-6 h-6 text-white" />
                       </div>
                       <div>

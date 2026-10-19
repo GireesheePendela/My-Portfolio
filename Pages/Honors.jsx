@@ -82,10 +82,10 @@ export default function Honors() {
     {
       title: 'Teaching Assistant, Statistics',
       organization: 'Rutgers University',
-      year: '2026 - Present',
+      year: '2026',
       icon: BookOpen,
       color: 'from-emerald-600 to-teal-700',
-      description: 'Supporting students with statistics concepts, problem solving, and applied quantitative analysis.',
+      description: 'Supported students with statistics concepts, problem solving, and applied quantitative analysis.',
       impact: 'Helping students build confidence with statistical reasoning',
       type: 'Academic Role'
     },

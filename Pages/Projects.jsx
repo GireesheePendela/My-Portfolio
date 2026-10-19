@@ -1,11 +1,38 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github, Code, Database, Brain, LineChart, CheckCircle2, ArrowRight } from 'lucide-react';
+import { ExternalLink, Github, Code, Database, Brain, LineChart, CheckCircle2, ArrowRight, Package } from 'lucide-react';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
 
   const projects = [
+    {
+      id: 'dataco-inventory-analysis',
+      title: 'DataCo Inventory Analytics',
+      tagline: 'Supply-Chain Inventory Pipeline & Power BI Report',
+      year: 'Sep 2026',
+      category: 'Data Engineering',
+      icon: Package,
+      color: 'from-amber-500 to-orange-600',
+      description: 'Built an end-to-end inventory analytics pipeline on real supply-chain transaction data: DuckDB SQL aggregation, a pandas analytics layer, and a Power BI report that reads one consolidated SKU-level output.',
+      challenge: 'Find where working capital is trapped in slow-moving inventory and how reorder policies should change to free cash without dropping below a 95% service level, using order data that has no on-hand stock column.',
+      solution: 'Aggregated 180K order rows into SKU-by-month demand series with DuckDB, then layered turnover, ABC classification, EOQ, and safety stock / reorder points at 90/95/99% service in pandas, with a fallback for short-history SKUs and a buffer-intensity metric to spot misallocated capital.',
+      impact: [
+        'Processed 180,519 order rows across 118 SKUs and 37 months into one SKU-level metrics file',
+        'Modeled about $145K/year (39%) in ordering and holding cost savings by switching to EOQ',
+        'Found about $28K tied up in 39 over-buffered class B/C SKUs',
+        'Recommended a class-based service policy that protects class A at 99% for 40% less buffer cash',
+        'Built a 3-page Power BI report: KPI overview, filterable reorder policy, and service-level sensitivity'
+      ],
+      tech: ['Python', 'SQL', 'DuckDB', 'pandas', 'Power BI', 'Jupyter'],
+      metrics: {
+        rows: '180K+',
+        SKUs: '118',
+        savings: '$145K'
+      },
+      github: 'https://github.com/GireesheePendela/dataco-inventory-analysis',
+      demo: null
+    },
     {
       id: 'nyc-311-response-predictor',
       title: 'NYC 311 Response Predictor',

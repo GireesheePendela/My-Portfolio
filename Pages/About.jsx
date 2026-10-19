@@ -17,7 +17,7 @@ export default function About() {
     {
       icon: BookOpen,
       title: 'Continuous Learning',
-      description: 'From teaching Data Wrangling to exploring cutting-edge NLP techniques, I never stop growing.'
+      description: 'From teaching Statistics and Data Wrangling to exploring cutting-edge NLP techniques, I never stop growing.'
     },
     {
       icon: Users,
@@ -28,10 +28,18 @@ export default function About() {
 
   const journey = [
     {
+      year: 'Oct 2026 - Present',
+      title: 'Aspire High Youth',
+      subtitle: 'Data Analyst Intern, Remote',
+      description: 'Building engagement and statistical reporting metrics, validating program data, and turning participant feedback and outcomes into reports for leadership and funders.',
+      icon: Briefcase,
+      color: 'bg-green-100 text-green-800'
+    },
+    {
       year: '2024 - Present',
       title: 'Rutgers University',
       subtitle: 'Master of Science in Data Science',
-      description: 'Deepening expertise in NLP, statistical learning, and database systems while contributing as a Teaching Assistant for Data Wrangling.',
+      description: 'Deepening expertise in NLP, statistical learning, and database systems, and served as a Teaching Assistant for Statistics and Data Wrangling.',
       icon: GraduationCap,
       color: 'bg-blue-100 text-blue-800'
     },
@@ -144,7 +152,7 @@ export default function About() {
                 </p>
                 <p>
                   Today, I'm specializing in Natural Language Processing and Statistical Learning. I've contributed 
-                  as a Teaching Assistant for Data Wrangling courses and worked on projects including a fake news detection system 
+                  as a Teaching Assistant for Statistics and Data Wrangling courses and worked on projects including a fake news detection system 
                   achieving 98.45% accuracy through careful feature engineering, and a hospital management platform 
                   handling 32+ routes with automated validation.
                 </p>
@@ -255,7 +263,7 @@ export default function About() {
               <div className="bg-white/10 backdrop-blur rounded-2xl p-6">
                 <div className="text-3xl font-bold mb-2">💼</div>
                 <div className="font-semibold mb-2">Career Growth</div>
-                <p className="text-blue-100 text-sm">Seeking summer 2025 internships in Data Science & ML Engineering</p>
+                <p className="text-blue-100 text-sm">Open to AI Engineering & Data Engineering opportunities</p>
               </div>
               <div className="bg-white/10 backdrop-blur rounded-2xl p-6">
                 <div className="text-3xl font-bold mb-2">🎓</div>

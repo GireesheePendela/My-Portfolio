@@ -1,19 +1,37 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Briefcase, TrendingUp, Users, Zap, CheckCircle2, Calendar } from 'lucide-react';
+import { Briefcase, TrendingUp, Users, Zap, CheckCircle2, Calendar, BarChart3 } from 'lucide-react';
 
 export default function Experience() {
   const experiences = [
     {
+      role: 'Data Analyst Intern',
+      company: 'Aspire High Youth',
+      location: 'Remote, US',
+      period: 'Oct 2026 - Present',
+      current: true,
+      type: 'Industry',
+      icon: BarChart3,
+      color: 'from-blue-600 to-blue-800',
+      description: 'Turning program and participant data into metrics, reports, and recommendations that guide leadership planning and funder reporting.',
+      responsibilities: [
+        'Develop engagement and statistical reporting metrics that benchmark participation across programs, giving leadership comparable trend data for strategic planning',
+        'Synthesize participant feedback into actionable recommendations for staff and stakeholders, presenting findings that guide program improvements',
+        'Produce data-driven reports and written content for grant applications and funder reporting, tying program outcomes to funding requirements',
+        'Validate program database records on a recurring basis, keeping performance metrics accurate for funder and stakeholder reporting'
+      ],
+      skills: ['Data Analysis', 'Statistical Reporting', 'Data Validation', 'Data Storytelling', 'Stakeholder Communication']
+    },
+    {
       role: 'Teaching Assistant, Statistics',
       company: 'Rutgers University',
       location: 'New Brunswick, NJ',
-      period: 'Jan 2026 - Present',
-      current: true,
+      period: 'Jan 2026 - May 2026',
+      current: false,
       type: 'Academic',
       icon: Users,
       color: 'from-emerald-600 to-teal-700',
-      description: 'Assisting with introductory statistics instruction by supporting students on concepts, exercises, and applied problem solving.',
+      description: 'Assisted with introductory statistics instruction by supporting students on concepts, exercises, and applied problem solving.',
       responsibilities: [
         'Supported students with statistics concepts, homework, and exam preparation',
         'Explained probability, inference, and data interpretation in accessible terms',
@@ -21,7 +39,7 @@ export default function Experience() {
         'Helped students connect statistical methods to real-world datasets'
       ],
       skills: ['Statistics', 'Data Analysis', 'Teaching', 'Communication', 'Problem Solving'],
-      impact: 'Supporting students in statistics while strengthening my understanding of analytical thinking and quantitative reasoning'
+      impact: 'Supported students in statistics while strengthening my understanding of analytical thinking and quantitative reasoning'
     },
     {
       role: 'Teaching Assistant, Data Wrangling',
@@ -92,8 +110,9 @@ export default function Experience() {
   ];
 
   const timeline = [
+    { year: 'Oct 2026 - Present', event: 'Data Analyst Intern at Aspire High Youth', type: 'work' },
     { year: '2024 - Present', event: 'MS Data Science at Rutgers University', type: 'education' },
-    { year: '2026 - Present', event: 'Teaching Assistant, Statistics', type: 'work' },
+    { year: 'Jan - May 2026', event: 'Teaching Assistant, Statistics', type: 'work' },
     { year: 'Sep - Dec 2025', event: 'Teaching Assistant, Data Wrangling', type: 'work' },
     { year: '2024', event: 'Graduated with BTech in Computer Science', type: 'education' },
     { year: 'Summer 2023', event: 'Summer Intern at Matchday AI Technologies', type: 'work' },
@@ -137,28 +156,28 @@ export default function Experience() {
           </motion.div>
 
           <div className="relative">
-            {/* Timeline Line */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-blue-200 via-purple-200 to-amber-200"></div>
+            {/* Timeline Line: left edge on phones, centered from md up */}
+            <div className="absolute left-[7px] md:left-1/2 md:-translate-x-1/2 h-full w-0.5 bg-slate-200"></div>
 
             {/* Timeline Items */}
-            <div className="space-y-12">
+            <div className="space-y-6 md:space-y-10">
               {timeline.map((item, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className={`flex items-center gap-8 ${index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'}`}
+                  transition={{ delay: index * 0.05 }}
+                  className={`relative flex items-center md:gap-8 ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
                 >
-                  <div className={`flex-1 ${index % 2 === 0 ? 'text-right' : 'text-left'}`}>
-                    <div className="inline-block bg-white border-2 border-slate-200 rounded-2xl p-4 shadow-lg">
-                      <div className="font-bold text-blue-800 text-sm mb-1">{item.year}</div>
-                      <div className="font-semibold text-slate-900">{item.event}</div>
+                  <div className={`flex-1 pl-10 md:pl-0 ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
+                    <div className="inline-block bg-white border border-slate-200 rounded-xl px-5 py-4 transition-colors hover:border-blue-300">
+                      <div className="font-semibold text-blue-700 text-sm mb-1">{item.year}</div>
+                      <div className="font-medium text-slate-900">{item.event}</div>
                     </div>
                   </div>
-                  <div className="w-4 h-4 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full border-4 border-white shadow-lg z-10"></div>
-                  <div className="flex-1"></div>
+                  <div className="absolute left-0 md:static w-4 h-4 bg-blue-600 rounded-full ring-4 ring-white dark:ring-slate-900 z-10 flex-shrink-0"></div>
+                  <div className="hidden md:block flex-1"></div>
                 </motion.div>
               ))}
             </div>
@@ -180,14 +199,14 @@ export default function Experience() {
                 className="bg-white rounded-3xl shadow-xl overflow-hidden border-2 border-slate-200 hover:border-blue-300 transition-all"
               >
                 {/* Header */}
-                <div className={`bg-gradient-to-br ${exp.color} p-8 text-white`}>
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="flex items-center gap-4">
-                      <div className="w-16 h-16 bg-white/20 backdrop-blur rounded-2xl flex items-center justify-center">
-                        <exp.icon className="w-8 h-8" />
+                <div className={`bg-gradient-to-br ${exp.color} p-6 sm:p-8 text-white`}>
+                  <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
+                    <div className="flex items-center gap-4 min-w-0">
+                      <div className="w-12 h-12 sm:w-16 sm:h-16 flex-shrink-0 bg-white/20 backdrop-blur rounded-2xl flex items-center justify-center">
+                        <exp.icon className="w-6 h-6 sm:w-8 sm:h-8" />
                       </div>
-                      <div>
-                        <h3 className="text-3xl font-bold mb-1">{exp.role}</h3>
+                      <div className="min-w-0">
+                        <h3 className="text-2xl sm:text-3xl font-bold mb-1">{exp.role}</h3>
                         <p className="text-white/90 text-lg font-medium">{exp.company}</p>
                       </div>
                     </div>
@@ -197,7 +216,7 @@ export default function Experience() {
                       </span>
                     )}
                   </div>
-                  <div className="flex items-center gap-4 text-white/90">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-white/90">
                     <div className="flex items-center gap-2">
                       <Calendar className="w-4 h-4" />
                       <span>{exp.period}</span>
@@ -212,7 +231,7 @@ export default function Experience() {
                 </div>
 
                 {/* Content */}
-                <div className="p-8">
+                <div className="p-6 sm:p-8">
                   <p className="text-slate-600 leading-relaxed mb-8 text-lg">{exp.description}</p>
 
                   {/* Responsibilities */}
