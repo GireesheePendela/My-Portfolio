@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles, Code, Database, Brain, Github, Linkedin, Mail, Download } from 'lucide-react';
+import { ArrowRight, Sparkles, Code, Rocket, DollarSign, Users, Github, Linkedin, Mail, Download } from 'lucide-react';
 import { createPageUrl } from '../utils';
 import { RESUME_CONFIG } from '../resumeConfig';
 
@@ -29,9 +29,27 @@ export default function Home() {
   };
 
   const stats = [
-    { value: '98.45%', label: 'Model Accuracy', icon: Brain },
-    { value: '589K+', label: 'Data Points Processed', icon: Database },
-    { value: '$145K', label: 'Annual Savings Modeled', icon: Code }
+    {
+      value: 'Live ML App',
+      label: 'NYC 311 predictor on Hugging Face',
+      icon: Rocket,
+      href: 'https://huggingface.co/spaces/Gireeshee/nyc-311-response-predictor',
+      cta: 'Try the demo'
+    },
+    {
+      value: '$145K/yr',
+      label: 'Modeled savings · DataCo inventory pipeline',
+      icon: DollarSign,
+      href: 'https://github.com/GireesheePendela/dataco-inventory-analysis',
+      cta: 'View on GitHub'
+    },
+    {
+      value: '1,000+',
+      label: 'Users on production software · FluentGrid',
+      icon: Users,
+      to: 'Experience',
+      cta: 'See experience'
+    }
   ];
 
   const featuredProjects = [
@@ -110,22 +128,12 @@ export default function Home() {
               Data Analyst Intern @ Aspire High Youth · MS Data Science @ Rutgers
             </p>
 
-            <div className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 mb-10 leading-relaxed space-y-4">
-              <p>
-                I'm a data and AI engineer at heart: I like turning messy, real-world data into pipelines
-                and models people actually use. With a Rutgers MS in Data Science and a BTech in Computer
-                Science, I've analyzed program data at Aspire High Youth, served as a TA for statistics and
-                data wrangling, and shipped real-time analytics dashboards in industry.
-              </p>
-              <p>
-                My strengths are SQL and Python data pipelines, feature engineering, and NLP. My DataCo
-                project turns 180K supply-chain orders into reorder policies worth about $145K a year in
-                modeled savings, and my NYC 311 predictor serves a model trained on 589K complaints through
-                FastAPI and Gradio. I start from the business question, document every assumption, and
-                validate before I recommend. Next, I want to build production data and AI systems that
-                teams rely on to make decisions.
-              </p>
-            </div>
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 mb-10 leading-relaxed">
+              I like the unglamorous part of AI: getting the data right. I've built pipelines over 770K+
+              real-world records, deployed an ML model on Hugging Face, and now turn program data into
+              funder-ready insights at Aspire High Youth. Next, I want to build data and AI systems teams
+              can trust.
+            </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
               <Link
@@ -184,23 +192,42 @@ export default function Home() {
       {/* Stats Section */}
       <section className="py-16 bg-white border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {stats.map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="text-center"
-              >
-                <div className="inline-flex items-center justify-center w-14 h-14 bg-blue-50 rounded-2xl mb-4">
-                  <stat.icon className="w-7 h-7 text-blue-700" />
-                </div>
-                <div className="text-4xl font-display font-bold text-slate-900 mb-2">{stat.value}</div>
-                <div className="text-slate-600">{stat.label}</div>
-              </motion.div>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {stats.map((stat, index) => {
+              const cardClass = 'group block h-full text-center rounded-2xl p-6 border border-transparent hover:border-slate-200 hover:bg-slate-50 transition-colors';
+              const content = (
+                <>
+                  <div className="inline-flex items-center justify-center w-14 h-14 bg-blue-50 rounded-2xl mb-4">
+                    <stat.icon className="w-7 h-7 text-blue-700" />
+                  </div>
+                  <div className="text-4xl font-display font-bold text-slate-900 mb-2">{stat.value}</div>
+                  <div className="text-slate-600 mb-3">{stat.label}</div>
+                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-blue-700">
+                    {stat.cta}
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </>
+              );
+              return (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                >
+                  {stat.href ? (
+                    <a href={stat.href} target="_blank" rel="noopener noreferrer" className={cardClass}>
+                      {content}
+                    </a>
+                  ) : (
+                    <Link to={createPageUrl(stat.to)} className={cardClass}>
+                      {content}
+                    </Link>
+                  )}
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
