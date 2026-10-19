@@ -8,12 +8,12 @@ export default function Education() {
       degree: 'Master of Science in Data Science',
       school: 'Rutgers University',
       location: 'New Brunswick, NJ, USA',
-      period: '2024 - Expected May 2026',
+      period: '2024 - 2026',
       gpa: '3.57 / 4.0',
-      current: true,
+      current: false,
       icon: GraduationCap,
       color: 'from-blue-600 to-purple-600',
-      description: 'Specializing in machine learning, NLP, and statistical analysis with hands-on experience in database systems.',
+      description: 'Specialized in machine learning, NLP, and statistical analysis with hands-on experience in database systems.',
       coursework: [
         {
           name: 'Natural Language Processing',

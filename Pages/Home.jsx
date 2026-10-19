@@ -107,14 +107,25 @@ export default function Home() {
             </h1>
 
             <p className="text-lg sm:text-xl text-slate-800 mb-4 font-medium">
-              MS Data Science @ Rutgers · Data Analyst Intern · Building data pipelines &amp; AI systems
+              Data Analyst Intern @ Aspire High Youth · MS Data Science @ Rutgers
             </p>
 
-            <p className="text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 mb-10 leading-relaxed">
-              I build data pipelines and AI systems end to end, from SQL and pandas pipelines to
-              deployed ML APIs and dashboards. Before Rutgers, I shipped React analytics dashboards and
-              enterprise utility software as an intern in India.
-            </p>
+            <div className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 mb-10 leading-relaxed space-y-4">
+              <p>
+                I'm a data and AI engineer at heart: I like turning messy, real-world data into pipelines
+                and models people actually use. With a Rutgers MS in Data Science and a BTech in Computer
+                Science, I've analyzed program data at Aspire High Youth, served as a TA for statistics and
+                data wrangling, and shipped real-time analytics dashboards in industry.
+              </p>
+              <p>
+                My strengths are SQL and Python data pipelines, feature engineering, and NLP. My DataCo
+                project turns 180K supply-chain orders into reorder policies worth about $145K a year in
+                modeled savings, and my NYC 311 predictor serves a model trained on 589K complaints through
+                FastAPI and Gradio. I start from the business question, document every assumption, and
+                validate before I recommend. Next, I want to build production data and AI systems that
+                teams rely on to make decisions.
+              </p>
+            </div>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
               <Link

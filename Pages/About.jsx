@@ -36,10 +36,10 @@ export default function About() {
       color: 'bg-green-100 text-green-800'
     },
     {
-      year: '2024 - Present',
+      year: '2024 - 2026',
       title: 'Rutgers University',
       subtitle: 'Master of Science in Data Science',
-      description: 'Deepening expertise in NLP, statistical learning, and database systems, and served as a Teaching Assistant for Statistics and Data Wrangling.',
+      description: 'Built expertise in NLP, statistical learning, and database systems, and served as a Teaching Assistant for Statistics and Data Wrangling.',
       icon: GraduationCap,
       color: 'bg-blue-100 text-blue-800'
     },
@@ -95,7 +95,7 @@ export default function About() {
               </span>
             </h1>
             <p className="text-xl text-slate-600 leading-relaxed mb-8">
-              I'm a Data Science graduate student at Rutgers University with a passion for transforming complex 
+              I'm a Rutgers MS Data Science graduate (2026) with a passion for transforming complex 
               data into actionable insights and user-facing applications. My work sits at the intersection of 
               machine learning and natural language processing.
             </p>
@@ -151,8 +151,8 @@ export default function About() {
                   and boosted engagement by 40%.
                 </p>
                 <p>
-                  Today, I'm specializing in Natural Language Processing and Statistical Learning. I've contributed 
-                  as a Teaching Assistant for Statistics and Data Wrangling courses and worked on projects including a fake news detection system 
+                  At Rutgers, I specialized in Natural Language Processing and Statistical Learning. I 
+                  served as a Teaching Assistant for Statistics and Data Wrangling courses and built projects including a fake news detection system 
                   achieving 98.45% accuracy through careful feature engineering, and a hospital management platform 
                   handling 32+ routes with automated validation.
                 </p>
@@ -268,7 +268,7 @@ export default function About() {
               <div className="bg-white/10 backdrop-blur rounded-2xl p-6">
                 <div className="text-3xl font-bold mb-2">🎓</div>
                 <div className="font-semibold mb-2">Academic Excellence</div>
-                <p className="text-blue-100 text-sm">Maintaining 3.57 GPA while diving deep into NLP and Statistical Learning</p>
+                <p className="text-blue-100 text-sm">Graduated with a 3.57 GPA, focused on NLP and Statistical Learning</p>
               </div>
             </div>
           </motion.div>
