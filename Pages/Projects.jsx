@@ -1,9 +1,23 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Github, Code, Database, Brain, LineChart, CheckCircle2, ArrowRight, Package } from 'lucide-react';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
+
+  // Close the project pop-up with Escape and stop the page scrolling behind it
+  useEffect(() => {
+    if (!selectedProject) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [selectedProject]);
 
   const projects = [
     {
@@ -53,65 +67,11 @@ export default function Projects() {
       tech: ['Python', 'Pandas', 'scikit-learn', 'XGBoost', 'Plotly', 'FastAPI', 'Gradio', 'SQLAlchemy', 'PostgreSQL', 'Joblib'],
       metrics: {
         records: '589K+',
-        r2: '0.79',
-        model: 'Random Forest'
+        'R²': '0.79',
+        demo: 'Live'
       },
       github: 'https://github.com/GireesheePendela/nyc-311-response-predictor',
       demo: 'https://huggingface.co/spaces/Gireeshee/nyc-311-response-predictor'
-    },
-    {
-      id: 'portfolio',
-      title: 'Portfolio Website',
-      tagline: 'Interactive Personal Portfolio',
-      year: 'Jan 2026',
-      category: 'Front-End Development',
-      icon: Code,
-      color: 'from-cyan-600 to-blue-600',
-      description: 'Built a modern, fully responsive portfolio website that presents projects, skills, and experience with clean navigation and smooth motion design.',
-      challenge: 'The goal was to create a portfolio that feels polished and distinctive while still loading quickly and working smoothly across devices.',
-      solution: 'Developed with React and Vite for speed, Tailwind CSS for responsive layout, and Framer Motion for subtle animation. The site includes multi-page navigation, automatic scroll-to-top behavior, skills filtering, and contact interactions.',
-      impact: [
-        'Smooth page transitions with automatic scroll-to-top navigation',
-        'Interactive skills filter with category-based sorting',
-        'Email clipboard copy functionality with visual feedback',
-        'Fully responsive design optimized for mobile, tablet, and desktop',
-        'Fast load times with Vite build optimization'
-      ],
-      tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'React Router', 'JavaScript', 'HTML/CSS'],
-      metrics: {
-        pages: '8',
-        components: '15+',
-        responsive: '100%'
-      },
-      github: 'https://github.com/GireesheePendela/My-Portfolio',
-      demo: null
-    },
-    {
-      id: 'hospital-system',
-      title: 'Hospital Management System',
-      tagline: 'Full-Stack Healthcare Platform',
-      year: 'Oct 2025',
-      category: 'Full-Stack Development',
-      icon: Database,
-      color: 'from-purple-600 to-pink-600',
-      description: 'Designed and built a hospital management system with role-based access control, automated workflows, and structured data management for admins, doctors, and patients.',
-      challenge: 'Healthcare systems need strict validation, clear role separation, and reliable data relationships across appointments, billing, and medical records.',
-      solution: 'Built a Flask application with an SQLite backend, normalized tables, automated database triggers, and role-specific routes served through reusable Jinja2 templates.',
-      impact: [
-        '32+ role-specific application routes for streamlined workflows',
-        '12+ normalized database tables with relational integrity',
-        '10+ automated triggers for validation and consistency',
-        'Reduced frontend duplication by about 40% through reusable templates',
-        '17+ dynamic pages built around shared layout components'
-      ],
-      tech: ['Python', 'Flask', 'SQLite', 'Bootstrap 5', 'JavaScript', 'HTML/CSS', 'Jinja2'],
-      metrics: {
-        routes: '32+',
-        tables: '12+',
-        optimization: '40%'
-      },
-      github: 'https://github.com/DBMS16-954-694-01-HMS/DBMS_HMS_PROJ',
-      demo: null
     },
     {
       id: 'fake-news',
@@ -138,6 +98,60 @@ export default function Projects() {
       },
       github: 'https://github.com/GireesheePendela/fake_news_detection',
       demo: null
+    },
+    {
+      id: 'hospital-system',
+      title: 'Hospital Management System',
+      tagline: 'Relational Database & Flask Web App',
+      year: 'Oct 2025',
+      category: 'Database Systems',
+      icon: Database,
+      color: 'from-purple-600 to-pink-600',
+      description: 'Designed a normalized relational database with automated triggers for a hospital management system, served through a Flask app with role-based workflows for admins, doctors, and patients.',
+      challenge: 'Healthcare systems need strict validation, clear role separation, and reliable data relationships across appointments, billing, and medical records.',
+      solution: 'Built a Flask application with an SQLite backend, normalized tables, automated database triggers, and role-specific routes served through reusable Jinja2 templates.',
+      impact: [
+        '32+ role-specific application routes for streamlined workflows',
+        '12+ normalized database tables with relational integrity',
+        '10+ automated triggers for validation and consistency',
+        'Reduced frontend duplication by about 40% through reusable templates',
+        '17+ dynamic pages built around shared layout components'
+      ],
+      tech: ['Python', 'Flask', 'SQLite', 'Bootstrap 5', 'JavaScript', 'HTML/CSS', 'Jinja2'],
+      metrics: {
+        routes: '32+',
+        tables: '12+',
+        optimization: '40%'
+      },
+      github: 'https://github.com/DBMS16-954-694-01-HMS/DBMS_HMS_PROJ',
+      demo: null
+    },
+    {
+      id: 'portfolio',
+      title: 'Portfolio Website',
+      tagline: 'Interactive Personal Portfolio',
+      year: 'Jan 2026',
+      category: 'Front-End Development',
+      icon: Code,
+      color: 'from-cyan-600 to-blue-600',
+      description: 'Built a fully responsive portfolio website that presents projects, skills, and experience with clean navigation, a light/dark theme, and subtle motion design.',
+      challenge: 'The goal was a portfolio that feels polished and distinctive while loading quickly, reading well on phones, and staying easy to update as new roles and projects come in.',
+      solution: 'Developed with React and Vite, styled with a Tailwind CSS theme built on color tokens so one accent color and a light/dark mode apply across every page, and animated with Framer Motion. Content lives in plain data arrays, so adding a job or project is a small edit.',
+      impact: [
+        'Light/dark theme toggle that follows the system setting and remembers the choice',
+        'Single-accent design system driven by Tailwind theme tokens',
+        'Mobile layouts tested at phone width with no horizontal scrolling',
+        'Interactive skills filter and project detail pop-ups',
+        'Fast load times with Vite build optimization'
+      ],
+      tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'React Router', 'JavaScript', 'HTML/CSS'],
+      metrics: {
+        pages: '8',
+        projects: '5',
+        themes: '2'
+      },
+      github: 'https://github.com/GireesheePendela/My-Portfolio',
+      demo: null
     }
   ];
 
@@ -156,8 +170,8 @@ export default function Projects() {
               Featured <span className="bg-gradient-to-r from-blue-800 to-purple-600 bg-clip-text text-transparent">Projects</span>
             </h1>
             <p className="text-xl text-slate-600 leading-relaxed">
-              Machine learning and full-stack projects where I experiment, learn, and build—each one 
-              pushing my skills a little further
+                            Data pipelines, machine learning, and deployed AI apps built on real-world data,
+              each with code you can read and results you can check
             </p>
           </motion.div>
         </div>
@@ -218,6 +232,35 @@ export default function Projects() {
                     </span>
                   )}
                 </div>
+
+                {/* Quick Links */}
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 pt-5 border-t border-slate-100">
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-blue-700 transition-colors"
+                    >
+                      <Github className="w-4 h-4" />
+                      Code
+                    </a>
+                  )}
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-blue-700 transition-colors"
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                      Live Demo
+                    </a>
+                  )}
+                  <span className="ml-auto text-sm font-semibold text-blue-700">Details</span>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -241,25 +284,26 @@ export default function Projects() {
               onClick={(e) => e.stopPropagation()}
               className="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
             >
-              <div className={`bg-gradient-to-br ${selectedProject.color} p-8 text-white`}>
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center gap-4">
-                    <div className="w-16 h-16 bg-white/20 backdrop-blur rounded-2xl flex items-center justify-center">
+              <div className={`bg-gradient-to-br ${selectedProject.color} p-6 sm:p-8 text-white`}>
+                <div className="flex items-start justify-between gap-4 mb-4">
+                  <div className="flex items-center gap-4 min-w-0">
+                    <div className="hidden sm:flex w-16 h-16 flex-shrink-0 bg-white/20 backdrop-blur rounded-2xl items-center justify-center">
                       <selectedProject.icon className="w-8 h-8" />
                     </div>
                     <div>
-                      <h2 className="text-3xl font-bold mb-1">{selectedProject.title}</h2>
+                      <h2 className="text-2xl sm:text-3xl font-bold mb-1">{selectedProject.title}</h2>
                       <p className="text-white/90">{selectedProject.tagline}</p>
                     </div>
                   </div>
                   <button
                     onClick={() => setSelectedProject(null)}
-                    className="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-xl flex items-center justify-center transition-all"
+                    aria-label="Close project details"
+                    className="flex-shrink-0 w-10 h-10 bg-white/20 hover:bg-white/30 rounded-xl flex items-center justify-center transition-all"
                   >
                     ✕
                   </button>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <span className="px-4 py-2 bg-white/20 backdrop-blur rounded-lg font-semibold">
                     {selectedProject.category}
                   </span>
@@ -269,7 +313,35 @@ export default function Projects() {
                 </div>
               </div>
 
-              <div className="p-8">
+              <div className="p-6 sm:p-8">
+                {/* Links */}
+                {(selectedProject.github || selectedProject.demo) && (
+                  <div className="flex flex-wrap gap-3 mb-8">
+                    {selectedProject.github && (
+                      <a
+                        href={selectedProject.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 px-6 py-3 bg-slate-900 text-white rounded-xl font-semibold hover:bg-slate-800 transition-all"
+                      >
+                        <Github className="w-5 h-5" />
+                        View on GitHub
+                      </a>
+                    )}
+                    {selectedProject.demo && (
+                      <a
+                        href={selectedProject.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 px-6 py-3 bg-blue-800 text-white rounded-xl font-semibold hover:bg-blue-900 transition-all"
+                      >
+                        <ExternalLink className="w-5 h-5" />
+                        Live Demo
+                      </a>
+                    )}
+                  </div>
+                )}
+
                 {/* Overview */}
                 <div className="mb-8">
                   <h3 className="text-2xl font-bold text-slate-900 mb-4">Overview</h3>
@@ -313,33 +385,6 @@ export default function Projects() {
                   </div>
                 </div>
 
-                {/* Links */}
-                {(selectedProject.github || selectedProject.demo) && (
-                  <div className="flex gap-4">
-                    {selectedProject.github && (
-                      <a
-                        href={selectedProject.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-6 py-3 bg-slate-900 text-white rounded-xl font-semibold hover:bg-slate-800 transition-all"
-                      >
-                        <Github className="w-5 h-5" />
-                        View on GitHub
-                      </a>
-                    )}
-                    {selectedProject.demo && (
-                      <a
-                        href={selectedProject.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-6 py-3 bg-blue-800 text-white rounded-xl font-semibold hover:bg-blue-900 transition-all"
-                      >
-                        <ExternalLink className="w-5 h-5" />
-                        Live Demo
-                      </a>
-                    )}
-                  </div>
-                )}
               </div>
             </motion.div>
           </motion.div>
@@ -354,11 +399,11 @@ export default function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <Github className="w-16 h-16 mx-auto mb-6 text-amber-400" />
+            <Github className="w-16 h-16 mx-auto mb-6 text-blue-200" />
             <h2 className="text-4xl font-bold mb-6">Explore More on GitHub</h2>
             <p className="text-xl text-blue-100 mb-8">
-              These projects are part of my continuous learning journey. Check out my GitHub for code, 
-              documentation, and ongoing experiments in ML and data science.
+                            Every project here has its code, notebooks, and documentation on GitHub, along with newer
+              work in data engineering and applied AI.
             </p>
             <a
               href="https://github.com/GireesheePendela"
