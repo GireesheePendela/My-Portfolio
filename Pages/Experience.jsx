@@ -61,10 +61,10 @@ export default function Experience() {
       impact: 'Helping students build confidence with practical data wrangling while reinforcing my own technical foundation'
     },
     {
-      role: 'Summer Intern',
+      role: 'Junior Data Analyst',
       company: 'Matchday AI Technologies',
-      location: 'India',
-      period: '2023',
+      location: 'Remote, India',
+      period: 'Jun 2023 - Jul 2024',
       current: false,
       type: 'Industry',
       icon: TrendingUp,
@@ -80,14 +80,14 @@ export default function Experience() {
       achievements: [
         'Reduced page load time by ~20% through component-level performance tuning',
         'Improved user engagement by ~40% based on product interaction metrics',
-        'Delivered a production-ready real-time analytics dashboard within internship timelines'
+        'Delivered a production-ready real-time analytics dashboard on schedule'
       ]
     },
     {
-      role: 'Data Science Intern',
+      role: 'Utility Analyst',
       company: 'FluentGrid Limited',
-      location: 'India',
-      period: '2023',
+      location: 'Remote, India',
+      period: 'Aug 2022 - Jun 2023',
       current: false,
       type: 'Industry',
       icon: Zap,
@@ -114,9 +114,9 @@ export default function Experience() {
     { year: '2024 - 2026', event: 'MS Data Science at Rutgers University', type: 'education' },
     { year: 'Jan - May 2026', event: 'Teaching Assistant, Statistics', type: 'work' },
     { year: 'Sep - Dec 2025', event: 'Teaching Assistant, Data Wrangling', type: 'work' },
+    { year: 'Jun 2023 - Jul 2024', event: 'Junior Data Analyst at Matchday AI Technologies', type: 'work' },
     { year: '2024', event: 'Graduated with BTech in Computer Science', type: 'education' },
-    { year: 'Summer 2023', event: 'Summer Intern at Matchday AI Technologies', type: 'work' },
-    { year: '2023', event: 'Data Science Intern at FluentGrid Limited', type: 'work' },
+    { year: 'Aug 2022 - Jun 2023', event: 'Utility Analyst at FluentGrid Limited', type: 'work' },
     { year: '2022', event: 'WomenTech Network & GirlScript Summer of Code', type: 'community' },
     { year: '2021', event: 'Google Cloud Facilitator Program', type: 'certification' }
   ];
@@ -136,7 +136,7 @@ export default function Experience() {
              <span className="bg-gradient-to-r from-blue-800 to-purple-600 bg-clip-text text-transparent">Experience</span>
             </h1>
             <p className="text-xl text-slate-600 leading-relaxed">
-              Real-world experience from internships and academic projects—building 
+              Real-world experience from industry roles, internships, and teaching—building 
               practical skills across data engineering, ML, and deployment
             </p>
           </motion.div>

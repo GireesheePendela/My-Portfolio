@@ -52,28 +52,28 @@ export default function About() {
       color: 'bg-blue-100 text-blue-800'
     },
     {
+      year: 'Jun 2023 - Jul 2024',
+      title: 'Matchday AI Technologies',
+      subtitle: 'Junior Data Analyst, Remote, India',
+      description: 'Built ReactJS modules for a real-time sports analytics dashboard, cutting page load time by about 20% and lifting user engagement by about 40%.',
+      icon: TrendingUp,
+      color: 'bg-amber-100 text-amber-800'
+    },
+    {
+      year: 'Aug 2022 - Jun 2023',
+      title: 'FluentGrid Limited',
+      subtitle: 'Utility Analyst, Remote, India',
+      description: 'Built enterprise utility management workflows for 1,000+ users and integrated AMI data flows, reducing processing time by about 15%.',
+      icon: Zap,
+      color: 'bg-amber-100 text-amber-800'
+    },
+    {
       year: '2020 - 2024',
       title: 'Indian Institute of Information Technology and Management (IIITM)',
       subtitle: 'Bachelor of Technology in Computer Science, India',
       description: 'Built a strong foundation in computer science fundamentals, spanning algorithms, data structures, databases, and scalable software systems.',
       icon: BookOpen,
       color: 'bg-purple-100 text-purple-800'
-    },
-    {
-      year: '2023',
-      title: 'Matchday AI Technologies',
-      subtitle: 'Summer Intern, India',
-      description: 'Built ReactJS modules for a real-time sports analytics dashboard, cutting page load time by about 20% and lifting user engagement by about 40%.',
-      icon: TrendingUp,
-      color: 'bg-amber-100 text-amber-800'
-    },
-    {
-      year: '2023',
-      title: 'FluentGrid Limited',
-      subtitle: 'Data Science Intern, India',
-      description: 'Built enterprise utility management workflows for 1,000+ users and integrated AMI data flows, reducing processing time by about 15%.',
-      icon: Zap,
-      color: 'bg-amber-100 text-amber-800'
     },
     {
       year: '2021 - 2022',
@@ -162,7 +162,7 @@ export default function About() {
                 </p>
                 <p>
                   My bachelor's in Computer Science at IIITM is where I discovered my passion for bridging data 
-                  insights and user experiences. My internships at Matchday AI and FluentGrid taught me how to 
+                  insights and user experiences. My roles at Matchday AI and FluentGrid taught me how to 
                   build scalable applications that serve real users: at Matchday AI, my dashboard work lifted
                   engagement by about 40%, and at FluentGrid, my work reached 1,000+ users.
                 </p>
