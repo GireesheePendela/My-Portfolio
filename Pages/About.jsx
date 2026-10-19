@@ -12,7 +12,7 @@ export default function About() {
     {
       icon: Heart,
       title: 'Impact-Driven',
-      description: 'Building solutions that create measurable value, from 98% model accuracy to 40% engagement boosts.'
+      description: 'Building solutions that create measurable value, from a $145K/year inventory savings model to a 93% data success rate.'
     },
     {
       icon: BookOpen,
@@ -39,7 +39,7 @@ export default function About() {
       year: 'Sep 2025 - May 2026',
       title: 'Teaching Assistant, Rutgers University',
       subtitle: 'Data Wrangling (Fall 2025) · Statistics (Spring 2026)',
-      description: 'Guided students through data preprocessing and transformation in Python, then supported introductory statistics with concept help, exam prep, and grading feedback.',
+      description: 'Evaluated 100+ submissions per cycle across statistics and R data-wrangling courses, surfacing recurring misconceptions to instructors and coaching students through written feedback.',
       icon: Users,
       color: 'bg-purple-100 text-purple-800'
     },
@@ -55,15 +55,15 @@ export default function About() {
       year: 'Jun 2023 - Jul 2024',
       title: 'Matchday AI Technologies',
       subtitle: 'Junior Data Analyst, Remote, India',
-      description: 'Built ReactJS modules for a real-time sports analytics dashboard, cutting page load time by about 20% and lifting user engagement by about 40%.',
+      description: 'Built React.js and Chart.js dashboards for AI-generated match statistics, pulling real-time data from a computer vision pipeline through REST APIs.',
       icon: TrendingUp,
       color: 'bg-amber-100 text-amber-800'
     },
     {
-      year: 'Aug 2022 - Jun 2023',
+      year: 'Aug 2022 - Jul 2023',
       title: 'FluentGrid Limited',
       subtitle: 'Utility Analyst, Remote, India',
-      description: 'Built enterprise utility management workflows for 1,000+ users and integrated AMI data flows, reducing processing time by about 15%.',
+      description: 'Monitored 1,200+ smart meter readings with SQL and Excel, investigated 150-180 anomalies per cycle, and raised the data success rate from 88% to 93%.',
       icon: Zap,
       color: 'bg-amber-100 text-amber-800'
     },
@@ -162,9 +162,9 @@ export default function About() {
                 </p>
                 <p>
                   My bachelor's in Computer Science at IIITM is where I discovered my passion for bridging data 
-                  insights and user experiences. My roles at Matchday AI and FluentGrid taught me how to 
-                  build scalable applications that serve real users: at Matchday AI, my dashboard work lifted
-                  engagement by about 40%, and at FluentGrid, my work reached 1,000+ users.
+                  insights and user experiences. My roles at Matchday AI and FluentGrid taught me that good analysis starts with
+                  trustworthy data: at FluentGrid, I raised the smart meter data success rate from 88% to 93%, and at
+                  Matchday AI, I built dashboards on top of a computer vision pipeline.
                 </p>
                 <p>
                   At Rutgers, I specialized in Natural Language Processing and Statistical Learning. I 

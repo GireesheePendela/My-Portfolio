@@ -31,6 +31,11 @@ export default function Education() {
           skills: ['Regression', 'Classification', 'Model Evaluation', 'Cross-Validation']
         },
         {
+          name: 'Machine Learning & Data Analytics',
+          description: 'Applied machine learning workflows from data preparation to model evaluation and reporting',
+          skills: ['Supervised Learning', 'Model Evaluation', 'Data Analytics', 'Python']
+        },
+        {
           name: 'Data Structures & Algorithms',
           description: 'Fundamental algorithms, data structures, and computational complexity analysis',
           skills: ['Algorithms', 'Data Structures', 'Complexity Analysis', 'Problem Solving']

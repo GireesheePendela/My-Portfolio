@@ -33,7 +33,7 @@ export default function Skills() {
         { name: 'SQL', level: 90, category: 'languages' },
         { name: 'JavaScript', level: 85, category: 'languages' },
         { name: 'HTML5 & CSS3', level: 90, category: 'languages' },
-        { name: 'R', level: 75, category: 'languages' }
+        { name: 'R', level: 85, category: 'languages' }
       ]
     },
     {
@@ -50,7 +50,9 @@ export default function Skills() {
         { name: 'Statistical Learning', level: 85, category: 'ml' },
         { name: 'XGBoost', level: 80, category: 'ml' },
         { name: 'Random Forest & Regression Models', level: 85, category: 'ml' },
-        { name: 'Classification (Logistic Regression, Naive Bayes)', level: 90, category: 'ml' }
+        { name: 'Classification (Logistic Regression, Naive Bayes)', level: 90, category: 'ml' },
+        { name: 'Causal Inference (OLS, IPW, AIPW, Matching)', level: 80, category: 'ml' },
+        { name: 'Causal Forest (Heterogeneous Effects)', level: 75, category: 'ml' }
       ]
     },
     {
@@ -69,7 +71,14 @@ export default function Skills() {
         { name: 'Power BI', level: 80, category: 'data' },
         { name: 'Data Validation & Quality Checks', level: 85, category: 'data' },
         { name: 'Statistical Reporting', level: 85, category: 'data' },
-        { name: 'Inventory Analytics (ABC, EOQ, Safety Stock)', level: 80, category: 'data' }
+        { name: 'Inventory Analytics (ABC, EOQ, Safety Stock)', level: 80, category: 'data' },
+        { name: 'Tableau', level: 75, category: 'data' },
+        { name: 'Amazon QuickSight', level: 75, category: 'data' },
+        { name: 'Excel (Pivot Tables, VLOOKUP, Formulas)', level: 90, category: 'data' },
+        { name: 'Google Sheets', level: 85, category: 'data' },
+        { name: 'Anomaly Detection', level: 85, category: 'data' },
+        { name: 'Dashboard Design & Ad Hoc Reporting', level: 85, category: 'data' },
+        { name: 'Requirements Gathering', level: 80, category: 'data' }
       ]
     },
     {
@@ -80,6 +89,9 @@ export default function Skills() {
       skills: [
         { name: 'Flask', level: 90, category: 'frameworks' },
         { name: 'React', level: 85, category: 'frameworks' },
+        { name: 'Chart.js', level: 75, category: 'frameworks' },
+        { name: 'Docker', level: 75, category: 'frameworks' },
+        { name: 'Linux/Unix', level: 75, category: 'frameworks' },
         { name: 'Angular', level: 75, category: 'frameworks' },
         { name: 'Jinja2', level: 85, category: 'frameworks' },
         { name: 'Tailwind CSS', level: 85, category: 'frameworks' },
@@ -103,7 +115,7 @@ export default function Skills() {
         { name: 'DuckDB', level: 80, category: 'databases' },
         { name: 'SQLAlchemy', level: 80, category: 'databases' },
         { name: 'Database Design', level: 85, category: 'databases' },
-        { name: 'SQL Queries & Optimization', level: 90, category: 'databases' }
+        { name: 'Advanced SQL (Joins, CTEs, Window Functions, Subqueries)', level: 90, category: 'databases' }
       ]
     },
     {
@@ -137,7 +149,10 @@ export default function Skills() {
     'Data Pipelines (SQL & Python)',
     'Model Deployment & APIs',
     'Business Intelligence & Reporting',
-    'Supply-Chain & Inventory Analytics'
+    'Supply-Chain & Inventory Analytics',
+    'Data Quality Monitoring',
+    'Anomaly Detection',
+    'Causal Inference'
   ];
 
   const allSkills = skillCategories.flatMap(cat => cat.skills);

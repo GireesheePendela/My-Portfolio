@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles, Code, Rocket, DollarSign, Users, Github, Linkedin, Mail, Download } from 'lucide-react';
+import { ArrowRight, Sparkles, Code, Rocket, DollarSign, ShieldCheck, Github, Linkedin, Mail, Download } from 'lucide-react';
 import { createPageUrl } from '../utils';
 import { RESUME_CONFIG } from '../resumeConfig';
 
@@ -44,9 +44,9 @@ export default function Home() {
       cta: 'View on GitHub'
     },
     {
-      value: '1,000+',
-      label: 'Users on production software · FluentGrid',
-      icon: Users,
+      value: '88% → 93%',
+      label: 'Smart meter data success rate · FluentGrid',
+      icon: ShieldCheck,
       to: 'Experience',
       cta: 'See experience'
     }
@@ -62,7 +62,7 @@ export default function Home() {
       github: 'https://github.com/GireesheePendela/dataco-inventory-analysis'
     },
     {
-      title: 'NYC 311 Response Predictor',
+      title: 'NYC 311 Response-Time Analytics',
       description: 'End-to-end machine learning app for predicting NYC 311 complaint resolution time with dashboards and a deployed API',
       tech: ['Python', 'Plotly', 'FastAPI', 'Gradio'],
       metric: '589K+ Records',

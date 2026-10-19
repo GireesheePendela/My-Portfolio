@@ -93,12 +93,12 @@ export default function Honors() {
   const activities = [
     {
       title: 'WomenTech Network',
-      organization: 'Session Facilitator',
+      organization: 'Session Monitor and Facilitator',
       year: '2022',
       icon: Users,
       color: 'from-pink-600 to-rose-600',
-      description: 'Facilitated technical sessions and mentored aspiring developers in an inclusive tech community.',
-      impact: 'Promoting diversity and inclusion in tech',
+      description: 'Facilitated live technical sessions at WomenTech Network\'s global virtual conference, coordinating communication between 500+ speakers and participants across 150+ countries as a real-time liaison.',
+      impact: 'Kept large-scale virtual sessions running smoothly',
       type: 'Community Leadership'
     },
     {

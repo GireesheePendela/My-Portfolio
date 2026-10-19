@@ -33,6 +33,7 @@ export default function Experience() {
       color: 'from-emerald-600 to-teal-700',
       description: 'Assisted with introductory statistics instruction by supporting students on concepts, exercises, and applied problem solving.',
       responsibilities: [
+        'Evaluated 100+ submissions per grading cycle and surfaced recurring misconceptions to instructors',
         'Supported students with statistics concepts, homework, and exam preparation',
         'Explained probability, inference, and data interpretation in accessible terms',
         'Assisted with grading and provided clear, actionable feedback',
@@ -50,14 +51,13 @@ export default function Experience() {
       type: 'Academic',
       icon: Users,
       color: 'from-blue-600 to-blue-800',
-      description: 'Supported undergraduate Data Wrangling coursework by guiding students through data preparation, transformation, and analysis tasks.',
+      description: 'Supported an R-based Data Wrangling course by evaluating student work and coaching students through data cleaning, joins, and modeling.',
       responsibilities: [
-        'Reviewed and assessed data preprocessing and transformation assignments',
-        'Provided feedback on code quality, efficiency, and best practices',
-        'Helped students understand core data manipulation techniques',
-        'Maintained consistent evaluation standards across assignments'
+        'Evaluated 100+ submissions per grading cycle and surfaced recurring misconceptions to instructors',
+        'Coached students of varied skill levels through written feedback on data cleaning, joins, and modeling',
+        'Kept evaluation standards consistent across assignments and grading cycles'
       ],
-      skills: ['Python', 'pandas', 'Data Preprocessing', 'Teaching', 'Technical Communication'],
+      skills: ['R', 'Data Wrangling', 'Data Cleaning', 'Joins', 'Technical Communication'],
       impact: 'Helping students build confidence with practical data wrangling while reinforcing my own technical foundation'
     },
     {
@@ -69,42 +69,36 @@ export default function Experience() {
       type: 'Industry',
       icon: TrendingUp,
       color: 'from-purple-600 to-purple-800',
-      description: 'Built high-performance web applications focused on real-time sports analytics and data visualization.',
+      description: 'Built performance analytics dashboards for AI-generated match statistics and turned product requests into dashboard requirements.',
       responsibilities: [
-        'Built and shipped ReactJS modules for a real-time sports analytics dashboard',
-        'Redesigned component rendering and state updates, cutting page load time by about 20%',
-        'Delivered visualization components that improved chart readability and interaction quality',
-        'Supported product iterations using usage feedback and dashboard interaction patterns'
+        'Built performance analytics dashboards using React.js and Chart.js to visualize AI-generated match statistics',
+        'Integrated REST APIs to fetch real-time data from a computer vision backend pipeline',
+        'Partnered with the product team to translate feature requests into dashboard requirements',
+        'Gathered specs, iterated on layouts, and delivered reports business users could act on independently'
       ],
-      skills: ['React', 'JavaScript', 'Data Visualization', 'Performance Optimization', 'REST APIs'],
-      achievements: [
-        'Reduced page load time by ~20% through component-level performance tuning',
-        'Improved user engagement by ~40% based on product interaction metrics',
-        'Delivered a production-ready real-time analytics dashboard on schedule'
-      ]
+      skills: ['React.js', 'Chart.js', 'REST APIs', 'Dashboard Design', 'Requirements Gathering']
     },
     {
       role: 'Utility Analyst',
       company: 'FluentGrid Limited',
       location: 'Remote, India',
-      period: 'Aug 2022 - Jun 2023',
+      period: 'Aug 2022 - Jul 2023',
       current: false,
       type: 'Industry',
       icon: Zap,
       color: 'from-amber-500 to-orange-600',
-      description: 'Developed enterprise-scale web applications integrating Advanced Metering Infrastructure (AMI) for utility management.',
+      description: 'Monitored smart meter data quality with SQL and Excel, investigated anomalies, and reported findings to operational stakeholders.',
       responsibilities: [
-        'Built end-to-end UI workflows with ReactJS, Angular, Bootstrap, and CSS3 for utility operations',
-        'Integrated AMI-driven data flows to streamline processing and reduce operational overhead',
-        'Optimized front-end behavior for a system supporting 1,000+ users',
-        'Delivered scoped features within a 3-month enterprise development cycle'
+        'Monitored daily data quality across 1,200+ smart meter readings using SQL and Excel (pivot tables, structured trackers)',
+        'Detected anomalies including null values, negative consumption, and abnormal spikes',
+        'Performed root-cause analysis on 150-180 flagged anomalies per cycle, classifying issues by type and summarizing findings for operational stakeholders',
+        'Consolidated 30+ daily meter reports into a single structured Excel tracker for trend analysis across meter performance'
       ],
-      skills: ['React', 'Angular', 'Bootstrap', 'CSS3', 'AMI Integration', 'Enterprise Development'],
+      skills: ['SQL', 'Excel', 'Data Quality', 'Anomaly Detection', 'Root-Cause Analysis', 'Stakeholder Reporting'],
       achievements: [
-        'Supported production usage for 1,000+ users in a utility management environment',
-        'Contributed to a ~15% reduction in processing time after AMI integration improvements',
-        'Met a 3-month delivery timeline for enterprise feature rollout',
-        'Improved front-end responsiveness and usability for daily operator workflows'
+        'Improved the smart meter data success rate from 88% to 93%',
+        'Investigated 150-180 flagged anomalies per cycle',
+        'Significantly reduced manual data retrieval time by consolidating 30+ daily reports'
       ]
     }
   ];
@@ -116,7 +110,7 @@ export default function Experience() {
     { year: 'Sep 2025 - Dec 2025', event: 'Teaching Assistant, Data Wrangling', type: 'work' },
     { year: 'Jun 2023 - Jul 2024', event: 'Junior Data Analyst at Matchday AI Technologies', type: 'work' },
     { year: '2024', event: 'Graduated with BTech in Computer Science', type: 'education' },
-    { year: 'Aug 2022 - Jun 2023', event: 'Utility Analyst at FluentGrid Limited', type: 'work' },
+    { year: 'Aug 2022 - Jul 2023', event: 'Utility Analyst at FluentGrid Limited', type: 'work' },
     { year: '2022', event: 'WomenTech Network & GirlScript Summer of Code', type: 'community' },
     { year: '2021', event: 'Google Cloud Facilitator Program', type: 'certification' }
   ];

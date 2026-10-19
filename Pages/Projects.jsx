@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github, Code, Database, Brain, LineChart, CheckCircle2, ArrowRight, Package } from 'lucide-react';
+import { ExternalLink, Github, Code, Database, Brain, LineChart, CheckCircle2, ArrowRight, Package, FlaskConical } from 'lucide-react';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -49,29 +49,55 @@ export default function Projects() {
     },
     {
       id: 'nyc-311-response-predictor',
-      title: 'NYC 311 Response Predictor',
-      tagline: 'Resolution Time Intelligence App',
+      title: 'NYC 311 Response-Time Analytics Pipeline',
+      tagline: 'Data Validation, SQL Analytics & Predictive Modeling',
       year: 'Mar 2026',
-      category: 'Machine Learning',
+      category: 'Data Pipeline & Machine Learning',
       icon: LineChart,
       color: 'from-emerald-600 to-teal-600',
-      description: 'Built an end-to-end machine learning system for estimating NYC 311 complaint resolution time, from SQL-based analysis and feature engineering to model training, dashboarding, and deployment.',
-      challenge: '311 resolution time is influenced by agency, complaint type, borough, filing time, and seasonal behavior, so the raw records are noisy and not directly predictive.',
-      solution: 'Built a complete pipeline that cleans and structures the 311 data, engineers predictive features, compares regression models, and exposes results through a Plotly dashboard plus Gradio and FastAPI interfaces.',
+      description: 'Built an end-to-end analytics pipeline for NYC 311 complaint response times: validating and reconciling raw data, storing a clean dataset in PostgreSQL, analyzing it with SQL, and deploying a predictive model.',
+      challenge: '311 response time depends on agency, complaint type, borough, filing time, and season, and the raw records arrive from multiple sources with structural gaps, null patterns, and temporal inconsistencies.',
+      solution: 'Validated and reconciled the sources into an analysis-ready PostgreSQL dataset, wrote SQL with CTEs, window functions, and aggregations to surface borough-level patterns and drive feature engineering, then compared Linear Regression, Random Forest, and XGBoost models with residual and geographic analysis.',
       impact: [
         'Analyzed 589,802 NYC 311 complaints to uncover response-time patterns',
-        'Trained a Random Forest model that reached about 0.79 R²',
-        'Delivered an interactive dashboard and end-user prediction interface',
-        'Packaged the project for local execution and Hugging Face deployment'
+        'Reached R² of about 0.78 after comparing Linear Regression, Random Forest, and XGBoost',
+        'Ran residual analysis and borough-level breakdowns to show where the model performs well and where it struggles',
+        'Deployed an interactive prediction app on Hugging Face Spaces'
       ],
-      tech: ['Python', 'Pandas', 'scikit-learn', 'XGBoost', 'Plotly', 'FastAPI', 'Gradio', 'SQLAlchemy', 'PostgreSQL', 'Joblib'],
+      tech: ['Python', 'SQL', 'PostgreSQL', 'SQLAlchemy', 'pandas', 'NumPy', 'scikit-learn', 'XGBoost', 'Plotly', 'Docker', 'Hugging Face Spaces', 'Jupyter'],
       metrics: {
         records: '589K+',
-        'R²': '0.79',
+        'R²': '0.78',
         demo: 'Live'
       },
       github: 'https://github.com/GireesheePendela/nyc-311-response-predictor',
       demo: 'https://huggingface.co/spaces/Gireeshee/nyc-311-response-predictor'
+    },
+    {
+      id: 'growth-mindset-causal',
+      title: 'Does a Growth Mindset Nudge Boost Achievement?',
+      tagline: 'Causal Analysis of 10,391 Students',
+      year: '2026',
+      category: 'Causal Inference',
+      icon: FlaskConical,
+      color: 'from-cyan-600 to-blue-700',
+      description: 'Estimated the effect of a growth mindset intervention on student achievement with several causal inference methods, then looked for the students who benefit most.',
+      challenge: 'Treatment was not randomly assigned across students and schools, so a simple comparison of outcomes would mix the effect of the nudge with differences in who received it.',
+      solution: 'Modeled treatment propensity from student and school covariates, checked overlap and covariate balance with standardized mean differences, estimated average effects with OLS, IPW, doubly robust AIPW, and propensity score matching, and trained a Causal Forest for heterogeneous effects.',
+      impact: [
+        'Estimated average treatment effects for 10,391 students with four methods: OLS, IPW, AIPW, and propensity score matching',
+        'Cross-validated estimates across all four methods for robustness',
+        'Verified overlap and covariate balance before and after weighting and matching',
+        'Used a Causal Forest to identify student subgroups with stronger responses to the intervention'
+      ],
+      tech: ['R', 'OLS', 'IPW', 'AIPW', 'Propensity Score Matching', 'Causal Forest'],
+      metrics: {
+        students: '10,391',
+        'ATE methods': '4',
+        'causal forest': 'HTE'
+      },
+      github: null,
+      demo: null
     },
     {
       id: 'fake-news',
