@@ -60,7 +60,7 @@ export default function About() {
       color: 'bg-amber-100 text-amber-800'
     },
     {
-      year: 'Aug 2022 - Jul 2023',
+      year: 'Aug 2022 - Jun 2023',
       title: 'FluentGrid Limited',
       subtitle: 'Utility Analyst, Remote, India',
       description: 'Monitored 1,200+ smart meter readings with SQL and Excel, investigated 150-180 anomalies per cycle, and raised the data success rate from 88% to 93%.',
