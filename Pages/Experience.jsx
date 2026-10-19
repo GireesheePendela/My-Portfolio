@@ -117,7 +117,7 @@ export default function Experience() {
     { year: '2024', event: 'Graduated with BTech in Computer Science', type: 'education' },
     { year: 'Summer 2023', event: 'Summer Intern at Matchday AI Technologies', type: 'work' },
     { year: '2023', event: 'Data Science Intern at FluentGrid Limited', type: 'work' },
-    { year: '2022', event: 'Active in WomenTech & GirlScript Communities', type: 'community' },
+    { year: '2022', event: 'WomenTech Network & GirlScript Summer of Code', type: 'community' },
     { year: '2021', event: 'Google Cloud Facilitator Program', type: 'certification' }
   ];
 

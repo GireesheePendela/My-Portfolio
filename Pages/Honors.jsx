@@ -214,7 +214,7 @@ export default function Honors() {
           >
             <h2 className="text-4xl font-bold text-slate-900 mb-4">Community Involvement</h2>
             <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-              Active participation in technical communities, mentorship, and open-source contributions
+              Technical communities, mentorship, and open-source contributions from my undergrad years
             </p>
           </motion.div>
 

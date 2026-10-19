@@ -22,7 +22,7 @@ export default function About() {
     {
       icon: Users,
       title: 'Collaboration',
-      description: 'Active in WomenTech Network, GirlScript, and academic communities. We grow together.'
+      description: 'From WomenTech Network and GirlScript in undergrad to supporting students as a TA, I know we grow together.'
     }
   ];
 
@@ -63,7 +63,7 @@ export default function About() {
       year: '2021 - 2022',
       title: 'Community Builder',
       subtitle: 'Open Source & Tech Communities',
-      description: 'Active participant in GirlScript Summer of Code, WomenTech Network, and Google Cloud Facilitator Program.',
+      description: 'During undergrad, took part in GirlScript Summer of Code, WomenTech Network, and the Google Cloud Facilitator Program.',
       icon: Globe,
       color: 'bg-green-100 text-green-800'
     }
@@ -157,9 +157,9 @@ export default function About() {
                   handling 32+ routes with automated validation.
                 </p>
                 <p className="font-medium text-slate-800">
-                  I believe the best solutions emerge from diverse perspectives and continuous collaboration, so I
-                  contribute to open-source projects whenever I can. Off the clock, I'm active in WomenTech Network
-                  and, I'll admit it, fully caught up on <em>Keeping Up with the Kardashians</em>.
+                  I believe the best solutions emerge from diverse perspectives and continuous collaboration, something
+                  I learned early through WomenTech Network and GirlScript Summer of Code in undergrad. Off the clock,
+                  I'll admit it, I'm fully caught up on <em>Keeping Up with the Kardashians</em>.
                 </p>
               </div>
             </motion.div>
