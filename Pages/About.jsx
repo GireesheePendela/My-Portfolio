@@ -89,15 +89,15 @@ export default function About() {
             className="max-w-4xl"
           >
             <h1 className="text-5xl sm:text-6xl font-bold text-slate-900 mb-6">
-              Building Intelligent Systems,{' '}
+              Good AI starts with{' '}
               <span className="bg-gradient-to-r from-blue-800 to-purple-600 bg-clip-text text-transparent">
-                One Algorithm at a Time
+                good data.
               </span>
             </h1>
             <p className="text-xl text-slate-600 leading-relaxed mb-8">
-              I'm a Rutgers MS Data Science graduate (2026) with a passion for transforming complex 
-              data into actionable insights and user-facing applications. My work sits at the intersection of 
-              machine learning and natural language processing.
+              I'm a Rutgers MS Data Science graduate (2026) who builds the pipelines and systems underneath AI:
+              SQL and Python workflows, validated datasets, and models that actually ship. My work sits where
+              data engineering meets applied AI.
             </p>
           </motion.div>
         </div>
@@ -157,8 +157,9 @@ export default function About() {
                   handling 32+ routes with automated validation.
                 </p>
                 <p className="font-medium text-slate-800">
-                  When I'm not coding, I'm active in communities like WomenTech Network and contributing to open-source 
-                  projects. I believe the best solutions emerge from diverse perspectives and continuous collaboration.
+                  I believe the best solutions emerge from diverse perspectives and continuous collaboration, so I
+                  contribute to open-source projects whenever I can. Off the clock, I'm active in WomenTech Network
+                  and, I'll admit it, fully caught up on <em>Keeping Up with the Kardashians</em>.
                 </p>
               </div>
             </motion.div>
