@@ -3,15 +3,14 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles, Code, Rocket, DollarSign, ShieldCheck, Github, Linkedin, Mail, Download } from 'lucide-react';
 import { createPageUrl } from '../utils';
-import { RESUME_CONFIG } from '../resumeConfig';
+import { RESUME_CONFIG, downloadResume } from '../resumeConfig';
 
 export default function Home() {
   const [showCopied, setShowCopied] = useState(false);
 
   const handleResumeDownload = (e) => {
     e.preventDefault();
-    // Direct redirect to Google Drive export URL
-    window.location.href = RESUME_CONFIG.downloadUrl;
+    downloadResume();
   };
 
   const handleEmailClick = (e) => {
@@ -54,6 +53,14 @@ export default function Home() {
 
   const featuredProjects = [
     {
+      title: 'Learnova',
+      description: 'Multi-agent bilingual tutor on Amazon Bedrock: three Strands agents diagnose gaps, teach in 10 languages, and adapt practice',
+      tech: ['Strands Agents', 'Amazon Bedrock', 'Python', 'Streamlit'],
+      metric: '3 AI Agents',
+      color: 'from-violet-600 to-indigo-700',
+      github: 'https://github.com/GireesheePendela/learnova'
+    },
+    {
       title: 'DataCo Inventory Analytics',
       description: 'SQL (DuckDB) to pandas to Power BI pipeline that turns 180K supply-chain orders into SKU-level reorder policies',
       tech: ['DuckDB', 'SQL', 'pandas', 'Power BI'],
@@ -63,19 +70,11 @@ export default function Home() {
     },
     {
       title: 'NYC 311 Response-Time Analytics',
-      description: 'End-to-end machine learning app for predicting NYC 311 complaint resolution time with dashboards and a deployed API',
+      description: '8-stage Python and PostgreSQL pipeline with SQL KPIs, a Plotly dashboard, and a deployed prediction app',
       tech: ['Python', 'Plotly', 'FastAPI', 'Gradio'],
-      metric: '589K+ Records',
+      metric: '692K Complaints',
       color: 'from-emerald-600 to-teal-600',
       github: 'https://github.com/GireesheePendela/nyc-311-response-predictor'
-    },
-    {
-      title: 'Fake News Detection',
-      description: 'NLP classifier that flags misinformation with 98.45% accuracy using TF-IDF and Logistic Regression',
-      tech: ['Python', 'NLTK', 'scikit-learn', 'TF-IDF'],
-      metric: '218K+ Features',
-      color: 'from-blue-600 to-purple-600',
-      github: 'https://github.com/GireesheePendela/fake_news_detection'
     },
   ];
 

@@ -78,7 +78,9 @@ export default function Skills() {
         { name: 'Google Sheets', level: 85, category: 'data' },
         { name: 'Anomaly Detection', level: 85, category: 'data' },
         { name: 'Dashboard Design & Ad Hoc Reporting', level: 85, category: 'data' },
-        { name: 'Requirements Gathering', level: 80, category: 'data' }
+        { name: 'Requirements Gathering', level: 80, category: 'data' },
+        { name: 'KPI Reporting & Operational Analytics', level: 90, category: 'data' },
+        { name: 'Pricing Analytics & Backtesting', level: 80, category: 'data' }
       ]
     },
     {
@@ -129,7 +131,13 @@ export default function Skills() {
         { name: 'Hugging Face Spaces', level: 80, category: 'deployment' },
         { name: 'Joblib (Model Persistence)', level: 80, category: 'deployment' },
         { name: 'REST APIs', level: 80, category: 'deployment' },
-        { name: 'Azure AI Foundry', level: 75, category: 'deployment' }
+        { name: 'Azure AI Foundry', level: 75, category: 'deployment' },
+        { name: 'Amazon Bedrock', level: 85, category: 'deployment' },
+        { name: 'Strands Agents SDK (Multi-Agent Systems)', level: 85, category: 'deployment' },
+        { name: 'LLM Tool Use & Structured Output (Pydantic)', level: 85, category: 'deployment' },
+        { name: 'Amazon Polly', level: 80, category: 'deployment' },
+        { name: 'Streamlit', level: 85, category: 'deployment' },
+        { name: 'Ollama (Local LLMs)', level: 80, category: 'deployment' }
       ]
     }
   ];
@@ -152,7 +160,8 @@ export default function Skills() {
     'Supply-Chain & Inventory Analytics',
     'Data Quality Monitoring',
     'Anomaly Detection',
-    'Causal Inference'
+    'Causal Inference',
+    'LLM Agents & Multi-Agent Systems'
   ];
 
   const allSkills = skillCategories.flatMap(cat => cat.skills);

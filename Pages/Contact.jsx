@@ -4,7 +4,7 @@ import { Mail, Phone, MapPin, Send, Github, Linkedin, Download, CheckCircle2, Ex
 import { Button } from '../Components/ui/button';
 import { Input } from '../Components/ui/input';
 import { Textarea } from '../Components/ui/textarea';
-import { RESUME_CONFIG } from '../resumeConfig';
+import { RESUME_CONFIG, downloadResume } from '../resumeConfig';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -32,7 +32,7 @@ export default function Contact() {
 
   const handleResumeDownload = (e) => {
     e.preventDefault();
-    window.location.href = RESUME_CONFIG.downloadUrl;
+    downloadResume();
   };
 
     const CONTACT_EMAIL = 'gp590@scarletmail.rutgers.edu';
@@ -67,7 +67,7 @@ ${formData.email}`;
     {
       icon: MapPin,
       label: 'Location',
-      value: 'New Brunswick, NJ 08901',
+      value: 'New Brunswick, NJ · Open to relocation',
       link: null,
       color: 'from-amber-500 to-orange-600'
     }

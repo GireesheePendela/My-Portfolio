@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github, Code, Database, Brain, LineChart, CheckCircle2, ArrowRight, Package, FlaskConical } from 'lucide-react';
+import { ExternalLink, Github, Code, Database, Brain, LineChart, CheckCircle2, ArrowRight, Package, FlaskConical, Bot, Coins, BookOpen } from 'lucide-react';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -20,6 +20,33 @@ export default function Projects() {
   }, [selectedProject]);
 
   const projects = [
+    {
+      id: 'learnova',
+      title: 'Learnova',
+      tagline: 'Multi-Agent Adaptive Bilingual Tutor',
+      year: 'Nov 2026',
+      category: 'AI Agents',
+      icon: Bot,
+      color: 'from-violet-600 to-indigo-700',
+      description: 'Built a concept-level adaptive tutoring app with three cooperating AI agents on Amazon Bedrock. It finds which concepts a student has not understood, teaches them in the student\'s own language while keeping English academic terms, and adapts practice to how they perform.',
+      challenge: 'Many students have no tutor and learn best in a language other than the one their exams are in. An LLM tutor also has to stay trustworthy: grading must be reliable, quizzes must be fair and comparable, and the session can never stall when a model misbehaves.',
+      solution: 'Designed three Strands agents: a Content Agent that turns any lesson into concepts and parallel quizzes with structured output and a validate-and-retry loop, an Assessment Agent that uses tools over a SQLite mastery record to choose what to study next, and a Tutor Agent (called as a tool) for bilingual explanations and practice. Grading, quiz comparability checks, and answer shuffling are deterministic code, not the LLM.',
+      impact: [
+        'Works in 10 languages, including right-to-left Arabic, with read-aloud in 6 through Amazon Polly',
+        'Deterministic grading against structured answer keys, so the LLM never decides whether an answer is right',
+        'Parallel follow-up quiz is generated in the background, so students wait 0 seconds for it',
+        'Falls back to a deterministic policy if the model skips a tool call, so a session never stalls',
+        'One setting switches between Amazon Bedrock and local Ollama models, with a separate model per agent'
+      ],
+      tech: ['Python', 'Strands Agents SDK', 'Amazon Bedrock', 'Amazon Polly', 'Streamlit', 'SQLite', 'Pydantic', 'Ollama'],
+      metrics: {
+        agents: '3',
+        languages: '10',
+        'AWS services': '2'
+      },
+      github: 'https://github.com/GireesheePendela/learnova',
+      demo: null
+    },
     {
       id: 'dataco-inventory-analysis',
       title: 'DataCo Inventory Analytics',
@@ -45,7 +72,7 @@ export default function Projects() {
         savings: '$145K'
       },
       github: 'https://github.com/GireesheePendela/dataco-inventory-analysis',
-      demo: null
+      demo: 'https://gireesheependela.github.io/dataco-inventory-analysis/'
     },
     {
       id: 'nyc-311-response-predictor',
@@ -55,18 +82,18 @@ export default function Projects() {
       category: 'Data Pipeline & Machine Learning',
       icon: LineChart,
       color: 'from-emerald-600 to-teal-600',
-      description: 'Built an end-to-end analytics pipeline for NYC 311 complaint response times: validating and reconciling raw data, storing a clean dataset in PostgreSQL, analyzing it with SQL, and deploying a predictive model.',
-      challenge: '311 response time depends on agency, complaint type, borough, filing time, and season, and the raw records arrive from multiple sources with structural gaps, null patterns, and temporal inconsistencies.',
-      solution: 'Validated and reconciled the sources into an analysis-ready PostgreSQL dataset, wrote SQL with CTEs, window functions, and aggregations to surface borough-level patterns and drive feature engineering, then compared Linear Regression, Random Forest, and XGBoost models with residual and geographic analysis.',
+      description: 'Built an 8-stage Python and PostgreSQL pipeline for NYC 311 complaint response times, from loading and cleaning raw complaints to SQL KPIs, an interactive dashboard, and a deployed prediction app.',
+      challenge: '311 response time depends on agency, complaint type, borough, filing time, and season, and the raw data includes impossible and extreme resolution times that distort any averages or model built on it.',
+      solution: 'Loaded 692K complaints into PostgreSQL, removed impossible and outlier resolution times, and separated 590K closed cases for analysis. Wrote SQL with window functions and PERCENTILE_CONT to track median resolution-time KPIs, then compared Linear Regression, Random Forest, and XGBoost with leakage-safe target encoding and a held-out test set.',
       impact: [
-        'Analyzed 589,802 NYC 311 complaints to uncover response-time patterns',
-        'Reached R² of about 0.78 after comparing Linear Regression, Random Forest, and XGBoost',
-        'Ran residual analysis and borough-level breakdowns to show where the model performs well and where it struggles',
-        'Deployed an interactive prediction app on Hugging Face Spaces'
+        'Loaded 692K NYC 311 complaints and separated 590K closed cases after removing impossible and outlier times',
+        'Tracked median resolution-time KPIs across agencies, boroughs, and complaint types with SQL window functions and PERCENTILE_CONT',
+        'Published the KPIs as an interactive Plotly dashboard for spotting trends and exceptions',
+        'Deployed a Random Forest scoring R² 0.78 on held-out data in a live app (Gradio, Docker, Hugging Face Spaces)'
       ],
-      tech: ['Python', 'SQL', 'PostgreSQL', 'SQLAlchemy', 'pandas', 'NumPy', 'scikit-learn', 'XGBoost', 'Plotly', 'Docker', 'Hugging Face Spaces', 'Jupyter'],
+      tech: ['Python', 'SQL', 'PostgreSQL', 'SQLAlchemy', 'pandas', 'scikit-learn', 'XGBoost', 'Plotly', 'Gradio', 'Docker', 'Hugging Face Spaces'],
       metrics: {
-        records: '589K+',
+        records: '692K',
         'R²': '0.78',
         demo: 'Live'
       },
@@ -74,27 +101,53 @@ export default function Projects() {
       demo: 'https://huggingface.co/spaces/Gireeshee/nyc-311-response-predictor'
     },
     {
+      id: 'fx-pricing-margin-analysis',
+      title: 'FX Pricing Margin Analysis',
+      tagline: 'Volatility-Based Markups for Money Transfers',
+      year: 'Oct 2026',
+      category: 'Pricing Analytics',
+      icon: Coins,
+      color: 'from-amber-500 to-yellow-600',
+      description: 'Estimated the smallest markup a money-transfer provider can charge on USD transfers to five currencies while still hitting a target margin, then backtested it against a flat 1.5% bank-style markup.',
+      challenge: 'A provider quotes the mid-market rate minus a markup, but the exchange rate can move against it before it covers the trade. A flat markup overcharges customers in calm currencies and leaves too little cushion in volatile ones.',
+      solution: 'Used 2023-2025 daily ECB reference rates for EUR, GBP, CAD, MXN and INR. For each currency, set the markup from the 5th percentile of 2-day rate moves so it earns at least a 0.8% margin and loses money on no more than 5% of days, then backtested every day and ran an out-of-sample test on 2025.',
+      impact: [
+        'Recommended markups of 0.80% (INR) to 1.37% (MXN), tracking each currency\'s volatility',
+        'Undercut a flat 1.5% markup by $1.33-$7.00 per $1,000 while keeping a margin of at least 0.8% in-sample',
+        'Out of sample on 2025, markups held for CAD, MXN and INR',
+        'Showed loss rates roughly doubled for EUR and GBP as the dollar fell, and recommended monthly re-fitting'
+      ],
+      tech: ['Python', 'pandas', 'NumPy', 'matplotlib', 'Backtesting'],
+      metrics: {
+        currencies: '5',
+        'trading days': '704',
+        'max saving per $1K': '$7.00'
+      },
+      github: 'https://github.com/GireesheePendela/fx-pricing-margin-analysis',
+      demo: null
+    },
+    {
       id: 'growth-mindset-causal',
-      title: 'Does a Growth Mindset Nudge Boost Achievement?',
-      tagline: 'Causal Analysis of 10,391 Students',
-      year: '2026',
+      title: 'Growth Mindset Nudge: Causal Impact Analysis',
+      tagline: 'M.S. Capstone · 10,391 Students across 192 Schools',
+      year: '2025',
       category: 'Causal Inference',
       icon: FlaskConical,
       color: 'from-cyan-600 to-blue-700',
-      description: 'Estimated the effect of a growth mindset intervention on student achievement with several causal inference methods, then looked for the students who benefit most.',
+      description: 'Measured whether a growth mindset nudge raises student test scores, using five causal inference methods, then identified the schools where it helps most.',
       challenge: 'Treatment was not randomly assigned across students and schools, so a simple comparison of outcomes would mix the effect of the nudge with differences in who received it.',
       solution: 'Modeled treatment propensity from student and school covariates, checked overlap and covariate balance with standardized mean differences, estimated average effects with OLS, IPW, doubly robust AIPW, and propensity score matching, and trained a Causal Forest for heterogeneous effects.',
       impact: [
-        'Estimated average treatment effects for 10,391 students with four methods: OLS, IPW, AIPW, and propensity score matching',
-        'Cross-validated estimates across all four methods for robustness',
+        'Confirmed a consistent 0.42-0.46 SD gain in test scores across five causal inference methods',
+        'Covered 10,391 students across 192 schools',
         'Verified overlap and covariate balance before and after weighting and matching',
-        'Used a Causal Forest to identify student subgroups with stronger responses to the intervention'
+        'Found larger gains in smaller and lower-achieving schools, and recommended prioritizing rollout there for the highest return'
       ],
       tech: ['R', 'OLS', 'IPW', 'AIPW', 'Propensity Score Matching', 'Causal Forest'],
       metrics: {
         students: '10,391',
-        'ATE methods': '4',
-        'causal forest': 'HTE'
+        schools: '192',
+        effect: '0.42-0.46 SD'
       },
       github: null,
       demo: null
@@ -173,7 +226,7 @@ export default function Projects() {
       tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'React Router', 'JavaScript', 'HTML/CSS'],
       metrics: {
         pages: '8',
-        projects: '5',
+        projects: '8',
         themes: '2'
       },
       github: 'https://github.com/GireesheePendela/My-Portfolio',
@@ -416,6 +469,36 @@ export default function Projects() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Publication */}
+      <section className="pb-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-slate-900 mb-6">Publication</h2>
+          <a
+            href="https://doi.org/10.1016/j.ins.2026.124248"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col sm:flex-row gap-5 bg-white border-2 border-slate-200 rounded-3xl p-6 sm:p-8 hover:border-blue-300 transition-all"
+          >
+            <div className="w-14 h-14 flex-shrink-0 bg-gradient-to-br from-slate-700 to-slate-900 rounded-2xl flex items-center justify-center">
+              <BookOpen className="w-7 h-7 text-white" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-blue-700 mb-1">Information Sciences (Elsevier) · Vol. 764 · Peer-reviewed</p>
+              <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-blue-700 transition-colors">
+                An IoT-Enabled Hybrid Deep Learning Model with Optimization-Driven Feature Selection for Accurate Stock Price Prediction
+              </h3>
+              <p className="text-slate-600 mb-3">
+                Co-authored a hybrid deep learning model with optimized feature selection, reaching 0.0124 RMSE and 0.00813 MAPE.
+              </p>
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 group-hover:text-blue-700">
+                <ExternalLink className="w-4 h-4" />
+                Read the paper
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
 
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-br from-blue-800 to-purple-900 text-white">
