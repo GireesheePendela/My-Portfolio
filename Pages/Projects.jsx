@@ -234,6 +234,12 @@ export default function Projects() {
     }
   ];
 
+  const chronologicalProjects = [...projects].sort((a, b) => {
+    const dateA = Date.parse(a.year);
+    const dateB = Date.parse(b.year);
+    return dateB - dateA;
+  });
+
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
@@ -260,7 +266,7 @@ export default function Projects() {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-8">
-            {projects.map((project, index) => (
+            {chronologicalProjects.map((project, index) => (
               <motion.div
                 key={project.id}
                 initial={{ opacity: 0, y: 30 }}
