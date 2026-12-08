@@ -16,8 +16,12 @@ const neutralText = {
 };
 const neutralBorder = { 100: token('line-soft'), 200: token('line'), 300: token('line-strong') };
 
-// Single accent: blue and purple both resolve to indigo, so the old two-tone
-// gradients collapse into one calm accent. Light tints flip in dark mode.
+// Single accent: blue and purple both resolve to one copper tone, so the old
+// two-tone gradients collapse into one warm accent. Light tints flip in dark mode.
+const copper = {
+  50: '#fdf4ee', 100: '#fae3d3', 200: '#f3c3a2', 300: '#e99a6b', 400: '#dd7440',
+  500: '#c8571f', 600: '#b04616', 700: '#933813', 800: '#772f14', 900: '#612814', 950: '#351208',
+};
 const accentBg = { 50: token('tint-50'), 100: token('tint-100'), 200: token('tint-200') };
 const accentText = {
   600: token('accent-text'),
@@ -38,12 +42,13 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['"Space Grotesk"', 'Inter', 'ui-sans-serif', 'sans-serif'],
+        sans: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Fraunces', 'Georgia', 'serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       colors: {
-        blue: colors.indigo,
-        purple: colors.indigo,
+        blue: copper,
+        purple: copper,
       },
       backgroundColor: {
         white: token('bg-surface'),
