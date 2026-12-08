@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Briefcase, TrendingUp, Users, Zap, CheckCircle2, Calendar, BarChart3 } from 'lucide-react';
+import { Briefcase, TrendingUp, Users, Zap, CheckCircle2, Calendar, BarChart3, MapPin } from 'lucide-react';
 
 export default function Experience() {
   const experiences = [
@@ -12,7 +12,7 @@ export default function Experience() {
       current: true,
       type: 'Industry',
       icon: BarChart3,
-      color: 'from-blue-600 to-blue-800',
+      color: 'from-blue-700 to-blue-900',
       description: 'Turning program and participant data into metrics, reports, and recommendations that guide leadership planning and funder reporting.',
       responsibilities: [
         'Develop engagement and statistical reporting metrics that benchmark participation across programs, giving leadership comparable trend data for strategic planning',
@@ -30,7 +30,7 @@ export default function Experience() {
       current: false,
       type: 'Academic',
       icon: Users,
-      color: 'from-emerald-600 to-teal-700',
+      color: 'from-blue-700 to-blue-900',
       description: 'Assisted with introductory statistics instruction by supporting students on concepts, exercises, and applied problem solving.',
       responsibilities: [
         'Evaluated 100+ submissions per grading cycle and surfaced recurring misconceptions to instructors',
@@ -50,7 +50,7 @@ export default function Experience() {
       current: false,
       type: 'Academic',
       icon: Users,
-      color: 'from-blue-600 to-blue-800',
+      color: 'from-blue-700 to-blue-900',
       description: 'Supported an R-based Data Wrangling course by evaluating student work and coaching students through data cleaning, joins, and modeling.',
       responsibilities: [
         'Evaluated 100+ submissions per grading cycle and surfaced recurring misconceptions to instructors',
@@ -68,7 +68,7 @@ export default function Experience() {
       current: false,
       type: 'Industry',
       icon: TrendingUp,
-      color: 'from-purple-600 to-purple-800',
+      color: 'from-blue-700 to-blue-900',
       description: 'Built performance analytics dashboards for AI-generated match statistics and turned product requests into dashboard requirements.',
       responsibilities: [
         'Built performance analytics dashboards using React.js and Chart.js to visualize AI-generated match statistics',
@@ -86,7 +86,7 @@ export default function Experience() {
       current: false,
       type: 'Industry',
       icon: Zap,
-      color: 'from-amber-500 to-orange-600',
+      color: 'from-blue-700 to-blue-900',
       description: 'Monitored smart meter data quality with SQL and Excel, investigated anomalies, and reported findings to operational stakeholders.',
       responsibilities: [
         'Monitored daily data quality across 1,200+ smart meter readings using SQL and Excel (pivot tables, structured trackers)',
@@ -118,16 +118,17 @@ export default function Experience() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-br from-blue-50 via-purple-50 to-white">
+      <section className="py-16 lg:py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center max-w-4xl mx-auto"
+            className="max-w-4xl"
           >
-            <h1 className="text-5xl sm:text-6xl font-bold text-slate-900 mb-6">
-             <span className="bg-gradient-to-r from-blue-800 to-purple-600 bg-clip-text text-transparent">Experience</span>
+            <div className="kicker mb-5">04 · timeline</div>
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl text-slate-900 mb-6">
+             Where I&apos;ve <span className="bg-gradient-to-r from-blue-800 to-purple-600 bg-clip-text text-transparent">Worked.</span>
             </h1>
             <p className="text-xl text-slate-600 leading-relaxed">
               Real-world experience from industry roles, internships, and teaching—building 
@@ -180,96 +181,82 @@ export default function Experience() {
       </section>
 
       {/* Detailed Experience */}
-      <section className="py-20 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="space-y-12">
-            {experiences.map((exp, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-3xl shadow-xl overflow-hidden border-2 border-slate-200 hover:border-blue-300 transition-all"
-              >
-                {/* Header */}
-                <div className={`bg-gradient-to-br ${exp.color} p-6 sm:p-8 text-white`}>
-                  <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
-                    <div className="flex items-center gap-4 min-w-0">
-                      <div className="w-12 h-12 sm:w-16 sm:h-16 flex-shrink-0 bg-white/20 backdrop-blur rounded-2xl flex items-center justify-center">
-                        <exp.icon className="w-6 h-6 sm:w-8 sm:h-8" />
-                      </div>
-                      <div className="min-w-0">
-                        <h3 className="text-2xl sm:text-3xl font-bold mb-1">{exp.role}</h3>
-                        <p className="text-white/90 text-lg font-medium">{exp.company}</p>
-                      </div>
-                    </div>
-                    {exp.current && (
-                      <span className="px-4 py-2 bg-white/20 backdrop-blur rounded-xl font-semibold text-sm">
-                        Current
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-white/90">
-                    <div className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4" />
-                      <span>{exp.period}</span>
-                    </div>
-                    <span>•</span>
-                    <span>{exp.location}</span>
-                    <span>•</span>
-                    <span className="px-3 py-1 bg-white/20 backdrop-blur rounded-lg text-sm font-medium">
-                      {exp.type}
-                    </span>
-                  </div>
-                </div>
+      <section className="py-20 bg-slate-50 border-t border-slate-200">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="kicker mb-4">roles</div>
+          <h2 className="text-4xl sm:text-5xl text-slate-900 mb-12">Roles &amp; Outcomes.</h2>
 
-                {/* Content */}
-                <div className="p-6 sm:p-8">
-                  <p className="text-slate-600 leading-relaxed mb-8 text-lg">{exp.description}</p>
-
-                  {/* Responsibilities */}
-                  <div className="mb-8">
-                    <h4 className="text-xl font-bold text-slate-900 mb-4">Key Responsibilities</h4>
-                    <div className="space-y-3">
-                      {exp.responsibilities.map((item, idx) => (
-                        <div key={idx} className="flex items-start gap-3">
-                          <Briefcase className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                          <span className="text-slate-600 leading-relaxed">{item}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Achievements */}
-                  {exp.achievements && (
-                    <div className="mb-8">
-                      <h4 className="text-xl font-bold text-slate-900 mb-4">Key Achievements & Impact</h4>
-                      <div className="space-y-3">
-                        {exp.achievements.map((achievement, idx) => (
-                          <div key={idx} className="flex items-start gap-3">
-                            <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                            <span className="text-slate-600 leading-relaxed">{achievement}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Skills */}
-                  <div>
-                    <h4 className="text-xl font-bold text-slate-900 mb-4">Technologies & Skills</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {exp.skills.map(skill => (
-                        <span key={skill} className="px-4 py-2 bg-blue-50 text-blue-800 rounded-xl font-medium">
-                          {skill}
+          <div className="relative">
+            <div className="absolute left-[5px] top-3 bottom-3 w-px bg-slate-200 hidden sm:block"></div>
+            <div className="space-y-6">
+              {experiences.map((exp, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.05 }}
+                  className="relative sm:pl-10"
+                >
+                  <span className="hidden sm:block absolute left-0 top-8 w-[11px] h-[11px] rounded-full bg-blue-700 ring-4 ring-slate-50 dark:ring-[#090c10]"></span>
+                  <div className="card p-6 sm:p-8">
+                    {/* Header */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-700">
+                          {exp.period}
                         </span>
+                        {exp.current && <span className="pill">now</span>}
+                        <span className="mono-label">{exp.type}</span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-slate-500">
+                        <span className="inline-flex items-center gap-1.5"><exp.icon className="w-3.5 h-3.5" />{exp.company}</span>
+                        <span className="inline-flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" />{exp.location}</span>
+                      </div>
+                    </div>
+
+                    <h3 className="text-2xl font-bold text-slate-900 mb-1">{exp.role}</h3>
+                    <p className="text-blue-700 font-medium mb-4">{exp.company}</p>
+                    <p className="text-slate-600 leading-relaxed mb-6">{exp.description}</p>
+
+                    {/* Responsibilities */}
+                    <div className="border-t border-slate-200 pt-5 mb-6">
+                      <div className="mono-label mb-3">// what I did</div>
+                      <ul className="space-y-2.5">
+                        {exp.responsibilities.map((item, idx) => (
+                          <li key={idx} className="flex items-start gap-2.5 text-slate-700 leading-relaxed">
+                            <CheckCircle2 className="w-4 h-4 text-blue-600 flex-shrink-0 mt-1" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Achievements */}
+                    {exp.achievements && (
+                      <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 mb-6">
+                        <div className="mono-label text-blue-800 mb-3">// results</div>
+                        <ul className="space-y-2">
+                          {exp.achievements.map((achievement, idx) => (
+                            <li key={idx} className="flex items-start gap-2.5 text-slate-800 leading-relaxed">
+                              <TrendingUp className="w-4 h-4 text-blue-700 flex-shrink-0 mt-1" />
+                              {achievement}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {/* Skills */}
+                    <div className="flex flex-wrap gap-1.5">
+                      {exp.skills.map(skill => (
+                        <span key={skill} className="chip">{skill}</span>
                       ))}
                     </div>
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
