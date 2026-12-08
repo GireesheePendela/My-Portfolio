@@ -33,7 +33,7 @@ export default function About() {
       subtitle: 'Data Analyst Intern, Remote',
       description: 'Building engagement and statistical reporting metrics, validating program data, and turning participant feedback and outcomes into reports for leadership and funders.',
       icon: Briefcase,
-      color: 'bg-green-100 text-green-800'
+      color: 'bg-blue-50 text-blue-800'
     },
     {
       year: 'Sep 2025 - May 2026',
@@ -41,7 +41,7 @@ export default function About() {
       subtitle: 'Data Wrangling (Fall 2025) · Statistics (Spring 2026)',
       description: 'Evaluated 100+ submissions per cycle across statistics and R data-wrangling courses, surfacing recurring misconceptions to instructors and coaching students through written feedback.',
       icon: Users,
-      color: 'bg-purple-100 text-purple-800'
+      color: 'bg-blue-50 text-blue-800'
     },
     {
       year: '2024 - 2026',
@@ -49,7 +49,7 @@ export default function About() {
       subtitle: 'Master of Science in Data Science',
       description: 'Built expertise in NLP, statistical learning, and database systems, graduating with a 3.65 GPA.',
       icon: GraduationCap,
-      color: 'bg-blue-100 text-blue-800'
+      color: 'bg-blue-50 text-blue-800'
     },
     {
       year: 'Jun 2023 - Jul 2024',
@@ -57,7 +57,7 @@ export default function About() {
       subtitle: 'Junior Data Analyst, Remote, India',
       description: 'Built React.js and Chart.js dashboards for AI-generated match statistics, pulling real-time data from a computer vision pipeline through REST APIs.',
       icon: TrendingUp,
-      color: 'bg-amber-100 text-amber-800'
+      color: 'bg-blue-50 text-blue-800'
     },
     {
       year: 'Aug 2022 - Jun 2023',
@@ -65,7 +65,7 @@ export default function About() {
       subtitle: 'Utility Analyst, Remote, India',
       description: 'Monitored 1,200+ smart meter readings with SQL and Excel, investigated 150-180 anomalies per cycle, and raised the data success rate from 88% to 93%.',
       icon: Zap,
-      color: 'bg-amber-100 text-amber-800'
+      color: 'bg-blue-50 text-blue-800'
     },
     {
       year: '2020 - 2024',
@@ -73,7 +73,7 @@ export default function About() {
       subtitle: 'Bachelor of Technology in Computer Science, India',
       description: 'Built a strong foundation in computer science fundamentals, spanning algorithms, data structures, databases, and scalable software systems.',
       icon: BookOpen,
-      color: 'bg-purple-100 text-purple-800'
+      color: 'bg-blue-50 text-blue-800'
     },
     {
       year: '2021 - 2022',
@@ -81,14 +81,14 @@ export default function About() {
       subtitle: 'Open Source & Tech Communities',
       description: 'During undergrad, took part in GirlScript Summer of Code, WomenTech Network, and the Google Cloud Facilitator Program.',
       icon: Globe,
-      color: 'bg-green-100 text-green-800'
+      color: 'bg-blue-50 text-blue-800'
     }
   ];
 
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative py-20 bg-gradient-to-br from-blue-50 via-purple-50 to-white overflow-hidden">
+      <section className="relative py-16 lg:py-20 bg-white border-b border-slate-200 overflow-hidden">
         <div className="absolute inset-0">
           <motion.div
             animate={{ scale: [1, 1.1, 1], rotate: [0, 45, 0] }}
@@ -104,7 +104,8 @@ export default function About() {
             transition={{ duration: 0.6 }}
             className="max-w-4xl"
           >
-            <h1 className="text-5xl sm:text-6xl font-bold text-slate-900 mb-6">
+            <div className="kicker mb-5">01 · profile</div>
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl text-slate-900 mb-6">
               Good AI starts with{' '}
               <span className="bg-gradient-to-r from-blue-800 to-purple-600 bg-clip-text text-transparent">
                 good data.
@@ -141,7 +142,7 @@ export default function About() {
                   />
                   <div className="text-9xl font-bold text-blue-800/20 hidden">GP</div>
                   </div>
-                  <div className="absolute -bottom-6 -right-6 bg-amber-500 text-white px-6 py-3 rounded-2xl font-semibold shadow-xl">
+                  <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-white shadow-lg">
                     Open to Opportunities
                     </div>
                     </div>

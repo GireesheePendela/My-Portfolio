@@ -62,14 +62,14 @@ ${formData.email}`;
       label: 'Email',
       value: 'gp590@scarletmail.rutgers.edu',
       link: 'mailto:gp590@scarletmail.rutgers.edu',
-      color: 'from-blue-600 to-blue-800'
+      color: 'from-blue-700 to-blue-900'
     },
     {
       icon: MapPin,
       label: 'Location',
       value: 'New Brunswick, NJ · Open to relocation',
       link: null,
-      color: 'from-amber-500 to-orange-600'
+      color: 'from-blue-700 to-blue-900'
     }
   ];
 
@@ -93,16 +93,17 @@ ${formData.email}`;
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-br from-blue-50 via-purple-50 to-white">
+      <section className="py-16 lg:py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center max-w-4xl mx-auto"
+            className="max-w-4xl"
           >
-            <h1 className="text-5xl sm:text-6xl font-bold text-slate-900 mb-6">
-              Let's <span className="bg-gradient-to-r from-blue-800 to-purple-600 bg-clip-text text-transparent">Connect</span>
+            <div className="kicker mb-5">07 · contact</div>
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl text-slate-900 mb-6">
+              Say <span className="bg-gradient-to-r from-blue-800 to-purple-600 bg-clip-text text-transparent">Hello.</span>
             </h1>
             <p className="text-xl text-slate-600 leading-relaxed">
               Open to opportunities in AI Engineering and Data Engineering. 

@@ -9,7 +9,7 @@ export default function Honors() {
       organization: 'Anthropic',
       year: '2026',
       icon: BookOpen,
-      color: 'from-orange-600 to-amber-700',
+      color: 'from-blue-700 to-blue-900',
       description: 'Certification in working with AI systems effectively, efficiently, ethically, and safely, built on the 4D framework of Delegation, Description, Discernment, and Diligence',
       skills: ['AI Collaboration', 'Prompting', 'Evaluating AI Output', 'Responsible AI'],
       badge: '🤖',
@@ -21,7 +21,7 @@ export default function Honors() {
       organization: 'Microsoft',
       year: '2026',
       icon: Cloud,
-      color: 'from-blue-500 to-cyan-600',
+      color: 'from-blue-700 to-blue-900',
       description: 'Professional certification validating expertise in Azure AI services, machine learning workloads, and cloud-based AI solutions',
       skills: ['Machine Learning', 'Artificial Intelligence', 'Azure AI Foundry', 'Cloud Computing'],
       badge: '☁️',
@@ -33,7 +33,7 @@ export default function Honors() {
       organization: 'Cisco Networking Academy',
       year: '2026',
       icon: Code,
-      color: 'from-cyan-600 to-blue-600',
+      color: 'from-blue-700 to-blue-900',
       description: 'Certification validating foundational data science concepts, analytical thinking, and practical data manipulation techniques',
       skills: ['Data Analysis', 'Data Science', 'Machine Learning', 'Data Engineering'],
       badge: '📊',
@@ -45,7 +45,7 @@ export default function Honors() {
       organization: 'AI Planet',
       year: '2022',
       icon: Code,
-      color: 'from-blue-600 to-blue-800',
+      color: 'from-blue-700 to-blue-900',
       description: 'Professional certification validating Python programming skills with focus on AI and machine learning applications',
       skills: ['Python', 'Machine Learning', 'Data Analysis', 'AI Fundamentals'],
       badge: '🐍',
@@ -57,7 +57,7 @@ export default function Honors() {
       organization: 'Google Cloud',
       year: '2021',
       icon: Cloud,
-      color: 'from-green-600 to-teal-600',
+      color: 'from-blue-700 to-blue-900',
       description: 'Served as facilitator to guide peers through Google Cloud training programs and promote cloud computing adoption',
       skills: ['Cloud Computing', 'GCP', 'Leadership', 'Technical Training'],
       badge: '☁️',
@@ -69,7 +69,7 @@ export default function Honors() {
       organization: 'SheCodes',
       year: '2022',
       icon: Code,
-      color: 'from-amber-500 to-orange-600',
+      color: 'from-blue-700 to-blue-900',
       description: 'Advanced front-end development certification covering responsive design, JavaScript, and API integration',
       skills: ['Front-End Development', 'JavaScript', 'HTML5', 'Node.js'],
       badge: '⚛️',
@@ -81,7 +81,7 @@ export default function Honors() {
       organization: 'SheCodes',
       year: '2021',
       icon: BookOpen,
-      color: 'from-purple-500 to-pink-500',
+      color: 'from-blue-700 to-blue-900',
       description: 'Foundational web development certification covering HTML, CSS, and JavaScript fundamentals',
       skills: ['Front-End Development', 'HTML5', 'CSS3', 'JavaScript Basics'],
       badge: '</>',
@@ -96,7 +96,7 @@ export default function Honors() {
       organization: 'Session Monitor and Facilitator',
       year: '2022',
       icon: Users,
-      color: 'from-pink-600 to-rose-600',
+      color: 'from-blue-700 to-blue-900',
       description: 'Facilitated live technical sessions at WomenTech Network\'s global virtual conference, coordinating communication between 500+ speakers and participants across 150+ countries as a real-time liaison.',
       impact: 'Kept large-scale virtual sessions running smoothly',
       type: 'Community Leadership'
@@ -106,7 +106,7 @@ export default function Honors() {
       organization: 'Open Source Contributor',
       year: '2022',
       icon: Code,
-      color: 'from-amber-500 to-orange-600',
+      color: 'from-blue-700 to-blue-900',
       description: 'Contributed bug fixes and features to open-source projects during India\'s largest student developer program.',
       impact: 'Gained practical experience in collaborative development',
       type: 'Open Source'
@@ -116,16 +116,17 @@ export default function Honors() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-br from-blue-50 via-purple-50 to-white">
+      <section className="py-16 lg:py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center max-w-4xl mx-auto"
+            className="max-w-4xl"
           >
-            <h1 className="text-5xl sm:text-6xl font-bold text-slate-900 mb-6">
-              Certifications <span className="bg-gradient-to-r from-blue-800 to-purple-600 bg-clip-text text-transparent">& Training</span>
+            <div className="kicker mb-5">06 · credentials</div>
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl text-slate-900 mb-6">
+              Credentials &amp; <span className="bg-gradient-to-r from-blue-800 to-purple-600 bg-clip-text text-transparent">Continuous Learning.</span>
             </h1>
             <p className="text-xl text-slate-600 leading-relaxed">
               Building expertise across AI, data science, and cloud computing through professional certifications
@@ -165,7 +166,7 @@ export default function Honors() {
                     <h4 className="font-bold text-slate-900 mb-3">Skills Validated</h4>
                     <div className="flex flex-wrap gap-2">
                       {cert.skills.map(skill => (
-                        <span key={skill} className="px-3 py-1 bg-blue-50 text-blue-800 rounded-lg text-sm font-medium">
+                        <span key={skill} className="chip">
                           {skill}
                         </span>
                       ))}

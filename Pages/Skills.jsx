@@ -27,7 +27,7 @@ export default function Skills() {
       id: 'languages',
       name: 'Languages',
       icon: Code2,
-      color: 'from-blue-600 to-blue-800',
+      color: 'from-blue-700 to-blue-900',
       skills: [
         { name: 'Python', level: 95, category: 'languages' },
         { name: 'SQL', level: 90, category: 'languages' },
@@ -40,7 +40,7 @@ export default function Skills() {
       id: 'ml',
       name: 'Machine Learning & Data Science',
       icon: Brain,
-      color: 'from-purple-600 to-purple-800',
+      color: 'from-blue-700 to-blue-900',
       skills: [
         { name: 'Natural Language Processing', level: 90, category: 'ml' },
         { name: 'scikit-learn', level: 95, category: 'ml' },
@@ -59,7 +59,7 @@ export default function Skills() {
       id: 'data',
       name: 'Data Tools & Libraries',
       icon: TrendingUp,
-      color: 'from-green-600 to-green-800',
+      color: 'from-blue-700 to-blue-900',
       skills: [
         { name: 'pandas', level: 95, category: 'data' },
         { name: 'NumPy', level: 90, category: 'data' },
@@ -87,7 +87,7 @@ export default function Skills() {
       id: 'frameworks',
       name: 'Frameworks & Tools',
       icon: Wrench,
-      color: 'from-amber-600 to-orange-600',
+      color: 'from-blue-700 to-blue-900',
       skills: [
         { name: 'Flask', level: 90, category: 'frameworks' },
         { name: 'React', level: 85, category: 'frameworks' },
@@ -110,7 +110,7 @@ export default function Skills() {
       id: 'databases',
       name: 'Databases',
       icon: Database,
-      color: 'from-pink-600 to-pink-800',
+      color: 'from-blue-700 to-blue-900',
       skills: [
         { name: 'SQLite', level: 90, category: 'databases' },
         { name: 'PostgreSQL', level: 80, category: 'databases' },
@@ -124,7 +124,7 @@ export default function Skills() {
       id: 'deployment',
       name: 'Deployment & AI Platforms',
       icon: Rocket,
-      color: 'from-cyan-600 to-blue-600',
+      color: 'from-blue-700 to-blue-900',
       skills: [
         { name: 'FastAPI', level: 80, category: 'deployment' },
         { name: 'Gradio', level: 80, category: 'deployment' },
@@ -172,16 +172,17 @@ export default function Skills() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-br from-blue-50 via-purple-50 to-white">
+      <section className="py-16 lg:py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center max-w-4xl mx-auto"
+            className="max-w-4xl"
           >
-            <h1 className="text-5xl sm:text-6xl font-bold text-slate-900 mb-6">
-              Technical <span className="bg-gradient-to-r from-blue-800 to-purple-600 bg-clip-text text-transparent">Expertise</span>
+            <div className="kicker mb-5">02 · stack</div>
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl text-slate-900 mb-6">
+              The Tools I <span className="bg-gradient-to-r from-blue-800 to-purple-600 bg-clip-text text-transparent">Build With.</span>
             </h1>
             <p className="text-xl text-slate-600 leading-relaxed">
               A toolkit spanning data engineering, machine learning, and applied AI

@@ -12,7 +12,7 @@ export default function Education() {
       gpa: '3.65 / 4.0',
       current: false,
       icon: GraduationCap,
-      color: 'from-blue-600 to-purple-600',
+      color: 'from-blue-700 to-blue-900',
       description: 'Specialized in machine learning, NLP, and statistical analysis with hands-on experience in database systems.',
       coursework: [
         {
@@ -60,7 +60,7 @@ export default function Education() {
       gpa: '7.31 / 10.0',
       current: false,
       icon: Award,
-      color: 'from-purple-600 to-pink-600',
+      color: 'from-blue-700 to-blue-900',
       description: 'Computer science foundation covering algorithms, data structures, software engineering, and application development.',
       coursework: [
         {
@@ -92,35 +92,36 @@ export default function Education() {
       icon: Star,
       title: 'Strong Foundation',
       description: 'Solid academic grounding through rigorous coursework and continuous learning',
-      color: 'bg-yellow-100 text-yellow-800'
+      color: 'bg-blue-50 text-blue-800'
     },
     {
       icon: BookOpen,
       title: 'Hands-On Learning',
       description: 'Balanced theoretical knowledge with practical project implementation',
-      color: 'bg-blue-100 text-blue-800'
+      color: 'bg-blue-50 text-blue-800'
     },
     {
       icon: Award,
       title: 'Academic Contribution',
       description: 'Experience as a Teaching Assistant for Data Wrangling',
-      color: 'bg-purple-100 text-purple-800'
+      color: 'bg-blue-50 text-blue-800'
     }
   ];
 
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-br from-blue-50 via-purple-50 to-white">
+      <section className="py-16 lg:py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center max-w-4xl mx-auto"
+            className="max-w-4xl"
           >
-            <h1 className="text-5xl sm:text-6xl font-bold text-slate-900 mb-6">
-              Academic <span className="bg-gradient-to-r from-blue-800 to-purple-600 bg-clip-text text-transparent">Background</span>
+            <div className="kicker mb-5">05 · academics</div>
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl text-slate-900 mb-6">
+              Academic <span className="bg-gradient-to-r from-blue-800 to-purple-600 bg-clip-text text-transparent">Foundation.</span>
             </h1>
             <p className="text-xl text-slate-600 leading-relaxed">
               Computer science foundation with graduate specialization in data science,

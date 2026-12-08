@@ -27,7 +27,7 @@ export default function Projects() {
       year: 'Nov 2026',
       category: 'AI Agents',
       icon: Bot,
-      color: 'from-violet-600 to-indigo-700',
+      color: 'from-blue-700 to-blue-900',
       description: 'Built a concept-level adaptive tutoring app with three cooperating AI agents on Amazon Bedrock. It finds which concepts a student has not understood, teaches them in the student\'s own language while keeping English academic terms, and adapts practice to how they perform.',
       challenge: 'Many students have no tutor and learn best in a language other than the one their exams are in. An LLM tutor also has to stay trustworthy: grading must be reliable, quizzes must be fair and comparable, and the session can never stall when a model misbehaves.',
       solution: 'Designed three Strands agents: a Content Agent that turns any lesson into concepts and parallel quizzes with structured output and a validate-and-retry loop, an Assessment Agent that uses tools over a SQLite mastery record to choose what to study next, and a Tutor Agent (called as a tool) for bilingual explanations and practice. Grading, quiz comparability checks, and answer shuffling are deterministic code, not the LLM.',
@@ -54,7 +54,7 @@ export default function Projects() {
       year: 'Sep 2026',
       category: 'Data Engineering',
       icon: Package,
-      color: 'from-amber-500 to-orange-600',
+      color: 'from-blue-700 to-blue-900',
       description: 'Built an end-to-end inventory analytics pipeline on real supply-chain transaction data: DuckDB SQL aggregation, a pandas analytics layer, and a Power BI report that reads one consolidated SKU-level output.',
       challenge: 'Find where working capital is trapped in slow-moving inventory and how reorder policies should change to free cash without dropping below a 95% service level, using order data that has no on-hand stock column.',
       solution: 'Aggregated 180K order rows into SKU-by-month demand series with DuckDB, then layered turnover, ABC classification, EOQ, and safety stock / reorder points at 90/95/99% service in pandas, with a fallback for short-history SKUs and a buffer-intensity metric to spot misallocated capital.',
@@ -81,7 +81,7 @@ export default function Projects() {
       year: 'Mar 2026',
       category: 'Data Pipeline & Machine Learning',
       icon: LineChart,
-      color: 'from-emerald-600 to-teal-600',
+      color: 'from-blue-700 to-blue-900',
       description: 'Built an 8-stage Python and PostgreSQL pipeline for NYC 311 complaint response times, from loading and cleaning raw complaints to SQL KPIs, an interactive dashboard, and a deployed prediction app.',
       challenge: '311 response time depends on agency, complaint type, borough, filing time, and season, and the raw data includes impossible and extreme resolution times that distort any averages or model built on it.',
       solution: 'Loaded 692K complaints into PostgreSQL, removed impossible and outlier resolution times, and separated 590K closed cases for analysis. Wrote SQL with window functions and PERCENTILE_CONT to track median resolution-time KPIs, then compared Linear Regression, Random Forest, and XGBoost with leakage-safe target encoding and a held-out test set.',
@@ -107,7 +107,7 @@ export default function Projects() {
       year: 'Oct 2026',
       category: 'Pricing Analytics',
       icon: Coins,
-      color: 'from-amber-500 to-yellow-600',
+      color: 'from-blue-700 to-blue-900',
       description: 'Estimated the smallest markup a money-transfer provider can charge on USD transfers to five currencies while still hitting a target margin, then backtested it against a flat 1.5% bank-style markup.',
       challenge: 'A provider quotes the mid-market rate minus a markup, but the exchange rate can move against it before it covers the trade. A flat markup overcharges customers in calm currencies and leaves too little cushion in volatile ones.',
       solution: 'Used 2023-2025 daily ECB reference rates for EUR, GBP, CAD, MXN and INR. For each currency, set the markup from the 5th percentile of 2-day rate moves so it earns at least a 0.8% margin and loses money on no more than 5% of days, then backtested every day and ran an out-of-sample test on 2025.',
@@ -133,7 +133,7 @@ export default function Projects() {
       year: '2025',
       category: 'Causal Inference',
       icon: FlaskConical,
-      color: 'from-cyan-600 to-blue-700',
+      color: 'from-blue-700 to-blue-900',
       description: 'Measured whether a growth mindset nudge raises student test scores, using five causal inference methods, then identified the schools where it helps most.',
       challenge: 'Treatment was not randomly assigned across students and schools, so a simple comparison of outcomes would mix the effect of the nudge with differences in who received it.',
       solution: 'Modeled treatment propensity from student and school covariates, checked overlap and covariate balance with standardized mean differences, estimated average effects with OLS, IPW, doubly robust AIPW, and propensity score matching, and trained a Causal Forest for heterogeneous effects.',
@@ -159,7 +159,7 @@ export default function Projects() {
       year: 'Jun 2025',
       category: 'Machine Learning',
       icon: Brain,
-      color: 'from-blue-600 to-purple-600',
+      color: 'from-blue-700 to-blue-900',
       description: 'Engineered an NLP system for classifying news articles as real or fake using machine learning, preprocessing, and feature engineering.',
       challenge: 'With 44,000+ news articles, the challenge was to extract useful signals and build a classifier that stayed precise while minimizing false positives.',
       solution: 'Implemented a full NLP pipeline using NLTK preprocessing, TF-IDF feature extraction, and two classifiers: Logistic Regression and Multinomial Naive Bayes.',
@@ -185,7 +185,7 @@ export default function Projects() {
       year: 'Oct 2025',
       category: 'Database Systems',
       icon: Database,
-      color: 'from-purple-600 to-pink-600',
+      color: 'from-blue-700 to-blue-900',
       description: 'Designed a normalized relational database with automated triggers for a hospital management system, served through a Flask app with role-based workflows for admins, doctors, and patients.',
       challenge: 'Healthcare systems need strict validation, clear role separation, and reliable data relationships across appointments, billing, and medical records.',
       solution: 'Built a Flask application with an SQLite backend, normalized tables, automated database triggers, and role-specific routes served through reusable Jinja2 templates.',
@@ -212,7 +212,7 @@ export default function Projects() {
       year: 'Jan 2026',
       category: 'Front-End Development',
       icon: Code,
-      color: 'from-cyan-600 to-blue-600',
+      color: 'from-blue-700 to-blue-900',
       description: 'Built a fully responsive portfolio website that presents projects, skills, and experience with clean navigation, a light/dark theme, and subtle motion design.',
       challenge: 'The goal was a portfolio that feels polished and distinctive while loading quickly, reading well on phones, and staying easy to update as new roles and projects come in.',
       solution: 'Developed with React and Vite, styled with a Tailwind CSS theme built on color tokens so one accent color and a light/dark mode apply across every page, and animated with Framer Motion. Content lives in plain data arrays, so adding a job or project is a small edit.',
@@ -243,16 +243,17 @@ export default function Projects() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-br from-blue-50 via-purple-50 to-white">
+      <section className="py-16 lg:py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center max-w-4xl mx-auto"
+            className="max-w-4xl"
           >
-            <h1 className="text-5xl sm:text-6xl font-bold text-slate-900 mb-6">
-              Featured <span className="bg-gradient-to-r from-blue-800 to-purple-600 bg-clip-text text-transparent">Projects</span>
+            <div className="kicker mb-5">03 · work</div>
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl text-slate-900 mb-6">
+              Things I&apos;ve <span className="bg-gradient-to-r from-blue-800 to-purple-600 bg-clip-text text-transparent">Built.</span>
             </h1>
             <p className="text-xl text-slate-600 leading-relaxed">
                             Data pipelines, machine learning, and deployed AI apps built on real-world data,
@@ -298,8 +299,8 @@ export default function Projects() {
                 <div className="grid grid-cols-3 gap-4 mb-6">
                   {Object.entries(project.metrics).map(([key, value]) => (
                     <div key={key} className="text-center p-3 bg-slate-50 rounded-xl">
-                      <div className="text-2xl font-bold text-blue-800">{value}</div>
-                      <div className="text-xs text-slate-600 capitalize">{key}</div>
+                      <div className="font-mono text-xl sm:text-2xl font-semibold text-slate-900">{value}</div>
+                      <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-slate-500">{key}</div>
                     </div>
                   ))}
                 </div>
@@ -307,12 +308,12 @@ export default function Projects() {
                 {/* Tech Stack */}
                 <div className="flex flex-wrap gap-2">
                   {project.tech.slice(0, 5).map(tech => (
-                    <span key={tech} className="px-3 py-1 bg-blue-50 text-blue-800 rounded-lg text-xs font-medium">
+                    <span key={tech} className="chip">
                       {tech}
                     </span>
                   ))}
                   {project.tech.length > 5 && (
-                    <span className="px-3 py-1 bg-slate-100 text-slate-600 rounded-lg text-xs font-medium">
+                    <span className="chip text-slate-500">
                       +{project.tech.length - 5} more
                     </span>
                   )}
@@ -463,7 +464,7 @@ export default function Projects() {
                   <h3 className="text-2xl font-bold text-slate-900 mb-4">Technology Stack</h3>
                   <div className="flex flex-wrap gap-2">
                     {selectedProject.tech.map(tech => (
-                      <span key={tech} className="px-4 py-2 bg-blue-50 text-blue-800 rounded-xl font-medium">
+                      <span key={tech} className="chip">
                         {tech}
                       </span>
                     ))}
