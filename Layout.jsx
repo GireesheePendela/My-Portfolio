@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Github, Linkedin, Mail, MapPin, Sun, Moon } from 'lucide-react';
+import { Menu, X, Github, Linkedin, Mail, MapPin, Sun, Moon, ArrowRight } from 'lucide-react';
 import { createPageUrl } from './utils';
 
 export default function Layout({ children }) {
@@ -44,12 +44,12 @@ export default function Layout({ children }) {
 
   const navLinks = [
     { name: 'Home', path: 'Home' },
-    { name: 'About', path: 'About' },
-    { name: 'Skills', path: 'Skills' },
-    { name: 'Projects', path: 'Projects' },
-    { name: 'Experience', path: 'Experience' },
-    { name: 'Education', path: 'Education' },
-    { name: 'Certifications', path: 'Certifications' },
+    { name: 'Profile', path: 'About' },
+    { name: 'Stack', path: 'Skills' },
+    { name: 'Work', path: 'Projects' },
+    { name: 'Timeline', path: 'Experience' },
+    { name: 'Academics', path: 'Education' },
+    { name: 'Credentials', path: 'Certifications' },
     { name: 'Contact', path: 'Contact' }
   ];
 
@@ -64,29 +64,24 @@ export default function Layout({ children }) {
         isScrolled ? 'bg-white/90 backdrop-blur-md border-b border-slate-200' : 'bg-transparent border-b border-transparent'
       }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
-            {/* Logo */}
-            <Link to={createPageUrl('Home')} className="flex items-center space-x-3 group">
-              <div className="relative">
-                <div className="w-12 h-12 bg-blue-700 rounded-xl flex items-center justify-center transform group-hover:scale-105 transition-transform">
-                  <span className="text-white font-display font-bold text-xl">GP</span>
-                </div>
-              </div>
-              <div className="hidden sm:block">
-                <div className="text-slate-900 font-display font-bold text-lg whitespace-nowrap">Gireeshee Pendela</div>
-              </div>
+          <div className="flex justify-between items-center gap-6 h-20">
+            {/* Wordmark */}
+            <Link to={createPageUrl('Home')} className="flex items-center gap-3 flex-shrink-0">
+              <span className="font-display text-[1.35rem] leading-none tracking-tight text-slate-900 whitespace-nowrap">
+                Gireeshee Pendela<span className="text-blue-500">.</span>
+              </span>
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-0.5">
-              {navLinks.map((link) => (
+            <div className="hidden lg:flex items-center">
+              {navLinks.filter((link) => !['Home', 'Contact'].includes(link.path)).map((link) => (
                 <Link
                   key={link.path}
                   to={createPageUrl(link.path)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                  className={`relative px-3 py-2 whitespace-nowrap font-mono text-[13px] lowercase transition-colors ${
                     isActive(link.path)
-                      ? 'bg-blue-50 text-blue-800'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                      ? 'text-slate-900 after:absolute after:left-3 after:right-3 after:-bottom-0.5 after:h-0.5 after:bg-blue-500'
+                      : 'text-slate-500 hover:text-slate-900'
                   }`}
                 >
                   {link.name}
@@ -94,21 +89,30 @@ export default function Layout({ children }) {
               ))}
             </div>
 
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-2">
               {/* Theme Toggle */}
               <button
                 onClick={toggleTheme}
-                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                className="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+                aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+                className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 text-slate-700 hover:border-slate-900 transition-colors"
               >
-                {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+                {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
+
+              {/* Contact CTA */}
+              <Link
+                to={createPageUrl('Contact')}
+                className="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-stone-900 px-4 py-2 text-sm font-bold text-[#fffdf9] hover:bg-blue-700 dark:bg-blue-300 dark:text-[#181614] dark:hover:bg-blue-200 transition-colors"
+              >
+                Get in touch
+                <ArrowRight className="w-4 h-4" />
+              </Link>
 
               {/* Mobile Menu Button */}
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 aria-label="Toggle menu"
-                className="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100"
+                className="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100"
               >
                 {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
@@ -119,16 +123,16 @@ export default function Layout({ children }) {
         {/* Mobile Menu */}
         {isMenuOpen && (
           <div className="lg:hidden bg-white border-t border-slate-200 shadow-xl">
-            <div className="px-4 py-6 space-y-2">
+            <div className="px-4 py-5 space-y-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={createPageUrl(link.path)}
                   onClick={() => setIsMenuOpen(false)}
-                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-all ${
+                  className={`block px-3 py-3 rounded-lg font-mono text-sm lowercase transition-colors ${
                     isActive(link.path)
                       ? 'bg-blue-50 text-blue-800'
-                      : 'text-slate-600 hover:bg-slate-100'
+                      : 'text-slate-700 hover:bg-slate-100'
                   }`}
                 >
                   {link.name}
@@ -145,25 +149,20 @@ export default function Layout({ children }) {
       </main>
 
       {/* Footer */}
-      <footer className="bg-slate-900 dark:bg-black/30 dark:border-t dark:border-slate-200 text-white">
+      <footer className="bg-stone-900 dark:bg-[#0f0d0c] dark:bg-black/30 dark:border-t dark:border-slate-200 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Brand */}
             <div>
-              <div className="flex items-center space-x-3 mb-4">
-                <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold">GP</span>
-                </div>
-                <div className="text-xl font-display font-bold">Gireeshee Pendela</div>
-              </div>
+              <div className="font-display text-3xl text-[#fffdf9] mb-3">Gireeshee Pendela<span className="text-blue-400">.</span></div>
               <p className="text-white/60 text-sm leading-relaxed">
-                Data Science @ Rutgers · AI engineering and data engineering
+                Data pipelines, analytics and applied AI.
               </p>
             </div>
 
             {/* Quick Links */}
             <div>
-              <h3 className="font-semibold mb-4 text-blue-300">Quick Links</h3>
+              <h3 className="font-mono text-xs lowercase mb-4 text-blue-300">-- quick links</h3>
               <div className="space-y-2">
                 {navLinks.slice(0, 4).map((link) => (
                   <Link
@@ -179,7 +178,7 @@ export default function Layout({ children }) {
 
             {/* Contact Info */}
             <div className="relative">
-              <h3 className="font-semibold mb-4 text-blue-300">Get In Touch</h3>
+              <h3 className="font-mono text-xs lowercase mb-4 text-blue-300">-- get in touch</h3>
               <div className="space-y-3">
                 <button onClick={handleEmailClick} className="flex items-center space-x-2 text-white/60 hover:text-white text-sm transition-colors">
                   <Mail className="w-4 h-4" />
@@ -190,10 +189,6 @@ export default function Layout({ children }) {
                     Email copied!
                   </div>
                 )}
-                <div className="flex items-center space-x-2 text-white/60 text-sm">
-                  <MapPin className="w-4 h-4" />
-                  <span>New Brunswick, NJ 08901</span>
-                </div>
               </div>
 
               {/* Social Links */}
@@ -202,7 +197,7 @@ export default function Layout({ children }) {
                   href="https://github.com/GireesheePendela"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 bg-slate-800 hover:bg-blue-800 rounded-lg flex items-center justify-center transition-colors"
+                  className="w-9 h-9 bg-white/10 hover:bg-blue-700 rounded-lg flex items-center justify-center transition-colors"
                 >
                   <Github className="w-4 h-4" />
                 </a>
@@ -210,13 +205,13 @@ export default function Layout({ children }) {
                   href="https://linkedin.com/in/gireeshee-pendela"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 bg-slate-800 hover:bg-blue-800 rounded-lg flex items-center justify-center transition-colors"
+                  className="w-9 h-9 bg-white/10 hover:bg-blue-700 rounded-lg flex items-center justify-center transition-colors"
                 >
                   <Linkedin className="w-4 h-4" />
                 </a>
                 <button
                   onClick={handleEmailClick}
-                  className="w-9 h-9 bg-slate-800 hover:bg-blue-800 rounded-lg flex items-center justify-center transition-colors"
+                  className="w-9 h-9 bg-white/10 hover:bg-blue-700 rounded-lg flex items-center justify-center transition-colors"
                 >
                   <Mail className="w-4 h-4" />
                 </button>
@@ -224,7 +219,7 @@ export default function Layout({ children }) {
             </div>
           </div>
 
-          <div className="border-t border-slate-800 mt-10 pt-8 text-center">
+          <div className="border-t border-white/10 mt-10 pt-8 text-center">
             <p className="text-white/60 text-sm">
               © {new Date().getFullYear()} Gireeshee Pendela
             </p>
